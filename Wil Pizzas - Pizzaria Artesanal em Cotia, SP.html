@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wil Pizzas — Pizzaria Artesanal &amp; Delivery em Cotia, SP</title>
+  <meta name="description" content="A verdadeira pizza artesanal de Cotia, quentinha na sua mesa. Delivery rápido, Salão, Retirada e Drive-Through. Peça agora pelo WhatsApp!" />
+
+  <!-- Detecção nativa de dispositivo (Mobile vs Desktop) -->
+  <script>
+    (function () {
+      function detectDeviceType() {
+        const ua = navigator.userAgent || '';
+        const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+        const isNarrowScreen = window.innerWidth < 768;
+        if (isMobileUA && window.innerWidth <= 1024) return 'mobile';
+        if (isNarrowScreen) return 'mobile';
+        return 'desktop';
+      }
+
+      document.documentElement.setAttribute('data-device', detectDeviceType());
+      window.__updateWilDevice = function () {
+        document.documentElement.setAttribute('data-device', detectDeviceType());
+      };
+      window.addEventListener('resize', window.__updateWilDevice);
+    })();
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#B91C1C',
+              redDark: '#991B1B',
+              amber: '#F59E0B',
+              amberLight: '#FBBF24',
+              dark: '#18181B',
+              darkCard: '#222226',
+              light: '#FAFAF9',
+              lightWarm: '#F3EFEA',
+              whatsapp: '#25D366',
+              whatsappDark: '#1EBE5D',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --brand-red: #B91C1C;
+      --brand-amber: #F59E0B;
+      --brand-dark: #18181B;
+      --brand-light: #FAFAF9;
+      --brand-whatsapp: #25D366;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--brand-light);
+      color: var(--brand-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* Alternância nativa entre Desktop e Mobile */
+    .desktop-only { display: block; }
+    .desktop-flex { display: flex; }
+    .mobile-only { display: none; }
+    .mobile-flex { display: none; }
+
+    html[data-device="mobile"] .desktop-only,
+    html[data-device="mobile"] .desktop-flex {
+      display: none !important;
+    }
+
+    html[data-device="mobile"] .mobile-only {
+      display: block !important;
+    }
+
+    html[data-device="mobile"] .mobile-flex {
+      display: flex !important;
+    }
+
+    /* Palavra gigante editorial no Hero */
+    .giant-word {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 0.88;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Navbar glassmorphism ao rolar */
+    .navbar-glass {
+      transition: background-color 450ms var(--ease-out-expo),
+                  padding 450ms var(--ease-out-expo),
+                  box-shadow 450ms var(--ease-out-expo);
+    }
+
+    .navbar-scrolled {
+      background-color: rgba(24, 24, 27, 0.92) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-link-underline {
+      position: relative;
+    }
+    .nav-link-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #B91C1C, #F59E0B);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 380ms var(--ease-out-expo);
+      border-radius: 9999px;
+    }
+    .nav-link-underline:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .hero-image-transition {
+      transition: opacity 600ms var(--ease-out-expo), transform 850ms var(--ease-out-expo);
+    }
+
+    /* Animações suaves de entrada, rolagem e interação */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroWordIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+        letter-spacing: 0.14em;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        letter-spacing: 0.05em;
+      }
+    }
+
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1.04); }
+      50% { transform: scale(1); }
+      100% { transform: scale(1.04); }
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    @keyframes subtleWhatsAppPulse {
+      0%, 72%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.45);
+      }
+      84% {
+        transform: scale(1.05);
+        box-shadow: 0 14px 30px -5px rgba(37, 211, 102, 0.65), 0 0 0 12px rgba(37, 211, 102, 0);
+      }
+    }
+
+    .animate-ken-burns {
+      animation: kenBurnsSlow 18s var(--ease-out-expo) infinite;
+    }
+
+    .animate-hero-word {
+      animation: heroWordIn 680ms var(--ease-out-expo) forwards;
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 600ms var(--ease-out-expo) both;
+    }
+
+    .badge-pop {
+      animation: pulseBadge 350ms var(--ease-out-expo);
+    }
+
+    .whatsapp-float-pulse {
+      animation: subtleWhatsAppPulse 5s var(--ease-out-expo) infinite;
+    }
+    .whatsapp-float-pulse:hover {
+      animation: none;
+      transform: scale(1.06);
+    }
+
+    /* Micro-interação nos cards */
+    .wil-card {
+      transition: transform 450ms var(--ease-out-expo),
+                  box-shadow 450ms var(--ease-out-expo),
+                  border-color 450ms var(--ease-out-expo);
+    }
+    .wil-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 42px -12px rgba(24, 24, 27, 0.14);
+    }
+    .wil-card:hover .wil-card-img {
+      transform: scale(1.04);
+    }
+    .wil-card-img {
+      transition: transform 550ms var(--ease-out-expo);
+    }
+
+    /* Botão CTA com brilho suave */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+      transition: transform 350ms var(--ease-out-expo), box-shadow 350ms var(--ease-out-expo), background-color 350ms var(--ease-out-expo);
+    }
+    .btn-shine:hover {
+      transform: scale(1.02);
+    }
+    .btn-shine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transition: left 650ms var(--ease-out-expo);
+    }
+    .btn-shine:hover::before {
+      left: 130%;
+    }
+
+    /* Reveal ao rolar a página */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 650ms var(--ease-out-expo), transform 650ms var(--ease-out-expo);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Fundo claro artesanal com ingredientes de pizza flutuando sutilmente */
+    @keyframes pizzaIngredientDrop {
+      0% {
+        transform: translateY(-60px) rotate(var(--r0, 0deg));
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.34;
+      }
+      90% {
+        opacity: 0.34;
+      }
+      100% {
+        transform: translateY(1500px) rotate(var(--r1, 180deg));
+        opacity: 0;
+      }
+    }
+
+    .artisan-wallpaper-bg {
+      position: relative;
+      background-color: var(--brand-light);
+      overflow: hidden;
+    }
+
+    .falling-ingredient-item {
+      position: absolute;
+      top: 0;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: pizzaIngredientDrop var(--dur, 16s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .falling-ingredient-item {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-light text-brand-dark antialiased selection:bg-brand-amber/30 selection:text-brand-dark">
+
+  <!-- =========================================================
+       CABEÇALHO DESKTOP (Flutuante sobre o Hero com Glassmorphism)
+       ========================================================= -->
+  <header id="desktop-navbar" class="desktop-flex navbar-glass fixed top-0 left-0 right-0 z-40 px-10 py-5 items-center justify-between bg-gradient-to-b from-brand-dark/90 via-brand-dark/55 to-transparent text-white">
+    <a href="#inicio" class="flex items-center gap-3 select-none group">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-red to-brand-amber flex items-center justify-center shadow-lg shadow-brand-red/30 group-hover:scale-105 transition-transform">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 11h.01" /><path d="M11 15h.01" /><path d="M16 16h.01" />
+          <path d="m2 16 20 6-6-20A20 20 0 0 0 2 16" />
+        </svg>
+      </div>
+      <div class="flex flex-col leading-none">
+        <span class="font-serif text-2xl tracking-[0.26em] font-bold text-white">W·I·L</span>
+        <span class="text-[9px] tracking-[0.42em] uppercase text-brand-amber font-semibold mt-0.5">PIZZAS · COTIA</span>
+      </div>
+    </a>
+
+    <nav class="flex items-center gap-8 text-[11px] tracking-[0.2em] uppercase font-semibold text-zinc-200">
+      <a href="#inicio" onclick="SoundEngine.playClick()" class="nav-link-underline hover:text-brand-amber transition">Início</a>
+      <a href="#cardapio" onclick="SoundEngine.playClick()" class="nav-link-underline hover:text-brand-amber transition">Cardápio</a>
+      <a href="#como-pedir" onclick="SoundEngine.playClick()" class="nav-link-underline hover:text-brand-amber transition">Como Pedir</a>
+      <a href="#avaliacoes" onclick="SoundEngine.playClick()" class="nav-link-underline hover:text-brand-amber transition">Avaliações</a>
+      <a href="#localizacao" onclick="SoundEngine.playClick()" class="nav-link-underline hover:text-brand-amber transition">Localização</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        onclick="toggleMusic()"
+        class="music-toggle-btn px-3.5 py-2 rounded-full border border-white/25 bg-brand-dark/50 backdrop-blur-sm text-[10px] tracking-[0.16em] uppercase font-semibold text-zinc-200 hover:border-brand-amber hover:text-brand-amber transition cursor-pointer"
+      >
+        SOM: ON
+      </button>
+
+      <button
+        type="button"
+        onclick="openCartDrawer()"
+        class="px-4 py-2 rounded-full border border-white/30 bg-brand-dark/50 backdrop-blur-sm text-[10px] tracking-[0.16em] uppercase font-bold text-white hover:border-brand-amber hover:text-brand-amber transition cursor-pointer flex items-center gap-2"
+      >
+        <span>Sacola</span>
+        <span class="cart-badge-count hidden px-1.5 py-0.5 rounded-full bg-brand-amber text-brand-dark text-[10px] font-extrabold">0</span>
+      </button>
+
+      <a
+        href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20fazer%20um%20pedido."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-shine px-5 py-2.5 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-brand-dark text-[10px] tracking-[0.16em] uppercase font-extrabold transition flex items-center gap-2 shadow-lg shadow-brand-whatsapp/25"
+      >
+        <span>Pedir no WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CABEÇALHO MOBILE
+       ========================================================= -->
+  <header class="mobile-flex sticky top-0 z-40 px-4 py-3 items-center justify-between bg-brand-dark/95 backdrop-blur-md border-b border-white/10 text-white">
+    <a href="#inicio" class="flex items-center gap-2.5 select-none">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-red to-brand-amber flex items-center justify-center">
+        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="m2 16 20 6-6-20A20 20 0 0 0 2 16" />
+        </svg>
+      </div>
+      <div class="flex flex-col leading-none">
+        <span class="font-serif text-lg tracking-[0.22em] font-bold text-white">WIL PIZZAS</span>
+        <span class="text-[8px] tracking-[0.3em] uppercase text-brand-amber mt-0.5">COTIA · SP</span>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-1.5">
+      <button
+        type="button"
+        onclick="toggleMusic()"
+        class="music-toggle-btn px-2.5 py-1.5 rounded-full border border-white/20 text-[9px] tracking-[0.12em] uppercase font-semibold text-zinc-200 active:scale-95 transition"
+      >
+        SOM: ON
+      </button>
+
+      <button
+        type="button"
+        onclick="openCartDrawer()"
+        class="px-3 py-1.5 rounded-full bg-brand-whatsapp text-brand-dark text-[9px] tracking-[0.12em] uppercase font-extrabold active:scale-95 transition flex items-center gap-1"
+      >
+        <span>Sacola</span>
+        <span class="cart-badge-count hidden px-1.5 py-0.2 rounded-full bg-brand-dark text-white text-[9px] font-bold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION CINEMATOGRÁFICA (DESKTOP + MOBILE)
+       ========================================================= -->
+  <section id="inicio" class="relative w-full overflow-hidden select-none">
+
+    <!-- VERSÃO DESKTOP -->
+    <div class="desktop-only relative w-full h-screen min-h-[700px] bg-brand-dark">
+      <img
+        id="hero-bg-desktop"
+        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=85"
+        alt="Pizza Artesanal Wil Pizzas Cotia"
+        onerror="this.src='https://placehold.co/1600x900/18181B/F59E0B?text=Wil+Pizzas+Cotia'"
+        class="hero-image-transition animate-ken-burns absolute inset-0 w-full h-full object-cover opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/45 to-brand-dark/70"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(185,28,28,0.22)_0%,transparent_70%)]"></div>
+
+      <div class="relative z-10 h-full max-w-7xl mx-auto px-12 flex flex-col justify-between pt-28 pb-10 text-white">
+        <!-- Barra Superior: Selo 4,8 Estrelas + Contador -->
+        <div class="flex items-center justify-between text-[11px] tracking-[0.22em] uppercase">
+          <div class="inline-flex items-center gap-2.5 bg-white/10 border border-white/15 backdrop-blur-md px-4 py-1.5 rounded-full">
+            <span class="text-brand-amber text-sm">⭐</span>
+            <span class="font-bold text-white tracking-wider">4,8 estrelas</span>
+            <span class="text-zinc-300 font-normal tracking-normal normal-case">(baseado em 233 avaliações reais em Cotia)</span>
+          </div>
+          <span id="hero-counter-desktop" class="text-brand-amber font-bold">01 / 03</span>
+        </div>
+
+        <!-- Palco Central com Setas Laterais e Palavra Monumental -->
+        <div class="relative flex items-center justify-between my-auto">
+          <button
+            type="button"
+            aria-label="Slide anterior"
+            onclick="prevHeroSlide()"
+            class="w-12 h-12 rounded-full border border-white/30 bg-brand-dark/45 backdrop-blur-sm flex items-center justify-center text-white hover:bg-brand-amber hover:text-brand-dark hover:border-brand-amber transition cursor-pointer shrink-0"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <div class="text-center px-6 overflow-hidden max-w-4xl mx-auto">
+            <span id="hero-eyebrow-desktop" class="text-[11px] tracking-[0.34em] uppercase text-brand-amber font-bold block mb-2">
+              Forno Artesanal · Massa Fresca em Cotia
+            </span>
+            <div id="hero-giant-desktop" class="giant-word animate-hero-word text-[10vw] xl:text-[138px] text-white/95 uppercase drop-shadow-2xl">
+              ARTESANAL
+            </div>
+            <h1 class="animate-fade-up font-serif text-3xl lg:text-4xl font-bold text-white mt-3 leading-tight">
+              A verdadeira pizza artesanal de Cotia, quentinha na sua mesa.
+            </h1>
+            <p id="hero-subtitle-desktop" class="animate-fade-up max-w-2xl mx-auto mt-2.5 text-sm md:text-base text-zinc-200 font-normal leading-relaxed">
+              Ingredientes selecionados, massa de fermentação perfeita e opções para todos os gostos — de <strong class="text-brand-amber font-bold">R$ 20 a R$ 120</strong>.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            aria-label="Próximo slide"
+            onclick="nextHeroSlide()"
+            class="w-12 h-12 rounded-full border border-brand-amber/70 bg-brand-amber/15 backdrop-blur-sm flex items-center justify-center text-white hover:bg-brand-amber hover:text-brand-dark transition cursor-pointer shrink-0 shadow-lg shadow-brand-amber/20"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Base do Hero: CTAs + Badges de Atendimento + Card Destaque do Forno -->
+        <div class="space-y-5">
+          <div class="flex items-end justify-between gap-8">
+            <div class="flex items-center gap-4">
+              <a
+                href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20fazer%20um%20pedido."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-shine px-7 py-4 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-brand-dark text-xs tracking-[0.14em] uppercase font-extrabold transition shadow-xl shadow-brand-whatsapp/30 inline-flex items-center gap-2.5"
+              >
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+                </svg>
+                <span>Fazer Pedido pelo WhatsApp</span>
+              </a>
+
+              <a
+                href="#cardapio"
+                onclick="SoundEngine.playClick()"
+                class="px-6 py-4 rounded-full border border-white/35 bg-brand-dark/50 backdrop-blur-sm text-white text-xs tracking-[0.16em] uppercase font-bold hover:border-brand-amber hover:text-brand-amber transition"
+              >
+                Ver Cardápio
+              </a>
+            </div>
+
+            <!-- Card Miniatura Bastidores do Forno (Estilo Referência) -->
+            <div onclick="quickAddFeatured()" class="flex items-center gap-4 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3 max-w-xs cursor-pointer transition group">
+              <img
+                id="hero-mini-img"
+                src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=300&q=80"
+                alt="Destaque Wil Pizzas"
+                onerror="this.src='https://placehold.co/120x120/18181B/F59E0B?text=Wil+Pizzas'"
+                class="w-16 h-16 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform"
+              />
+              <div>
+                <span class="text-[9px] tracking-[0.2em] uppercase text-brand-amber font-bold block">Destaque do Forno</span>
+                <p id="hero-mini-title" class="font-serif text-lg font-bold text-white leading-tight mt-0.5">Margherita Artesanal</p>
+                <span class="text-[11px] text-zinc-300">+ Adicionar à sacola</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Badges de Serviço -->
+          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-200 font-medium">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-brand-red/40 border border-brand-amber/40 text-brand-amber flex items-center justify-center">⚡</span>
+              <span>Delivery Rápido em Cotia</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-brand-red/40 border border-brand-amber/40 text-brand-amber flex items-center justify-center">🏠</span>
+              <span>Salão Aconchegante</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-brand-red/40 border border-brand-amber/40 text-brand-amber flex items-center justify-center">🛍️</span>
+              <span>Retirada no Balcão</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-brand-red/40 border border-brand-amber/40 text-brand-amber flex items-center justify-center">🚗</span>
+              <span>Drive-Through Exclusivo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERSÃO MOBILE -->
+    <div class="mobile-only relative w-full bg-brand-dark text-white">
+      <div class="relative h-[62vh] min-h-[430px] w-full overflow-hidden">
+        <img
+          id="hero-bg-mobile"
+          src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85"
+          alt="Wil Pizzas Cotia"
+          onerror="this.src='https://placehold.co/800x600/18181B/F59E0B?text=Wil+Pizzas'"
+          class="hero-image-transition animate-ken-burns w-full h-full object-cover opacity-65"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/45 to-brand-dark/40"></div>
+
+        <!-- Selo 4,8 estrelas topo mobile -->
+        <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full text-[11px] font-semibold">
+            <span class="text-brand-amber">⭐</span> 4,8 (233 avaliações)
+          </span>
+          <span id="hero-counter-mobile" class="text-[10px] tracking-widest font-bold text-brand-amber bg-black/50 px-2.5 py-1 rounded-full">01 / 03</span>
+        </div>
+
+        <div class="absolute bottom-5 left-4 right-4">
+          <span id="hero-eyebrow-mobile" class="text-[9px] tracking-[0.24em] uppercase text-brand-amber font-bold block mb-1">
+            Forno Artesanal · Cotia
+          </span>
+          <div id="hero-giant-mobile" class="animate-hero-word font-serif text-4xl font-bold tracking-[0.06em] uppercase text-white leading-none">
+            ARTESANAL
+          </div>
+          <h1 class="font-serif text-xl font-bold text-white mt-1.5 leading-snug">
+            A verdadeira pizza artesanal de Cotia, quentinha na sua mesa.
+          </h1>
+          <p id="hero-subtitle-mobile" class="animate-fade-up text-xs text-zinc-200 mt-1.5 leading-relaxed">
+            Ingredientes selecionados, massa de fermentação perfeita e opções de <strong class="text-brand-amber">R$ 20 a R$ 120</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTAs + Setas Mobile -->
+      <div class="px-4 py-4 bg-brand-dark space-y-3 border-t border-white/10">
+        <div class="flex items-center justify-between gap-2">
+          <a
+            href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20fazer%20um%20pedido."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 py-3 px-4 rounded-full bg-brand-whatsapp text-brand-dark text-center text-[11px] tracking-[0.1em] uppercase font-extrabold shadow-lg"
+          >
+            Pedir no WhatsApp
+          </a>
+          <a href="#cardapio" class="py-3 px-4 rounded-full border border-white/25 text-white text-[11px] tracking-[0.1em] uppercase font-bold">
+            Cardápio
+          </a>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="prevHeroSlide()" aria-label="Anterior" class="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center text-white active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" onclick="nextHeroSlide()" aria-label="Próximo" class="w-9 h-9 rounded-full border border-brand-amber/60 flex items-center justify-center text-brand-amber active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Badges Mobile -->
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px] text-zinc-300">
+          <span>⚡ Delivery Rápido</span>
+          <span>🏠 Salão Aconchegante</span>
+          <span>🛍️ Retirada no Balcão</span>
+          <span>🚗 Drive-Through</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ÁREA CLARA ARTESANAL COM INGREDIENTES DE PIZZA CAINDO AO FUNDO
+       ========================================================= -->
+  <div class="artisan-wallpaper-bg">
+    <div id="falling-ingredients-layer" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0"></div>
+
+    <!-- =========================================================
+         3. DESTAQUES E MODALIDADES DE ATENDIMENTO
+         ========================================================= -->
+    <section id="como-pedir" class="relative z-10 reveal-on-scroll py-14 md:py-20 px-4 md:px-10 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10 md:mb-14">
+        <span class="text-[10px] tracking-[0.28em] uppercase text-brand-red font-bold bg-brand-red/10 px-4 py-1.5 rounded-full">
+          Atendimento Wil Pizzas
+        </span>
+        <h2 class="font-serif text-3xl md:text-5xl font-bold text-brand-dark mt-3 mb-3">
+          4 formas práticas de pedir
+        </h2>
+        <p class="text-xs md:text-sm text-zinc-600 leading-relaxed">
+          Seja no nosso salão familiar, no conforto da sua casa ou sem nem precisar descer do carro no Drive-Through.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+        <!-- Salão -->
+        <div class="wil-card rounded-3xl bg-white/90 backdrop-blur-xs border border-zinc-200/80 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-red/10 text-brand-red flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-brand-dark">Salão</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">
+              Ambiente familiar e acolhedor para comer na hora, com a pizza saindo quentinha direto do forno.
+            </p>
+          </div>
+          <span class="mt-5 pt-3 border-t border-zinc-100 text-[11px] font-bold text-brand-red">Jardim Lavapés • Cotia</span>
+        </div>
+
+        <!-- Delivery -->
+        <div class="wil-card rounded-3xl bg-white/90 backdrop-blur-xs border border-zinc-200/80 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-amber/15 text-amber-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-brand-dark">Delivery</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">
+              Entrega rápida e embalagem térmica em Cotia e região para o queijo chegar derretendo na sua mesa.
+            </p>
+          </div>
+          <span class="mt-5 pt-3 border-t border-zinc-100 text-[11px] font-bold text-amber-700">Embalagem Térmica</span>
+        </div>
+
+        <!-- Retirada no Balcão -->
+        <div class="wil-card rounded-3xl bg-white/90 backdrop-blur-xs border border-zinc-200/80 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-red/10 text-brand-red flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-brand-dark">Retirada no Balcão</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">
+              Peça antes pelo WhatsApp ou pelo cardápio e retire na hora marcada sem esperar.
+            </p>
+          </div>
+          <span class="mt-5 pt-3 border-t border-zinc-100 text-[11px] font-bold text-brand-red">Sem Taxa de Entrega</span>
+        </div>
+
+        <!-- Drive-Through -->
+        <div class="wil-card rounded-3xl bg-white/90 backdrop-blur-xs border border-zinc-200/80 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-brand-dark">Drive-Through</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed">
+              Praticidade total para retirar sua pizza sem sair do carro na R. Sumaré, 650.
+            </p>
+          </div>
+          <span class="mt-5 pt-3 border-t border-zinc-100 text-[11px] font-bold text-emerald-700">Rápido &amp; Confortável</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. CARDÁPIO INTERATIVO (VITRINE DE SABORES)
+         ========================================================= -->
+    <section id="cardapio" class="relative z-10 reveal-on-scroll py-12 md:py-16 px-4 md:px-10 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-8 md:mb-12">
+        <span class="text-[10px] tracking-[0.28em] uppercase text-amber-700 font-bold bg-brand-amber/20 px-4 py-1.5 rounded-full">
+          Sabores Artesanais
+        </span>
+        <h2 class="font-serif text-3xl md:text-5xl font-bold text-brand-dark mt-3 mb-3">
+          Cardápio Wil Pizzas
+        </h2>
+        <p class="text-xs md:text-sm text-zinc-600 leading-relaxed">
+          Peça direto no WhatsApp com 1 clique ou adicione vários sabores à sacola para montar seu pedido completo (de R$ 20 a R$ 120).
+        </p>
+      </div>
+
+      <!-- Abas de Filtro -->
+      <div class="sticky top-[54px] md:static z-30 bg-brand-light/95 backdrop-blur-md py-3 mb-7 md:mb-10 border-b border-zinc-200/80 md:border-none rounded-2xl">
+        <div id="category-filters" class="flex items-center md:justify-center gap-2 overflow-x-auto no-scrollbar px-1">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+
+      <!-- Grade de Pizzas -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <!-- Destaque Meio a Meio & Bordas Recheadas -->
+      <div class="mt-12 rounded-3xl bg-brand-dark text-white p-7 md:p-10 shadow-xl border border-white/10 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="text-center lg:text-left">
+          <span class="text-[10px] tracking-[0.24em] uppercase text-brand-amber font-bold block mb-1">Personalize sua Pizza</span>
+          <h3 class="font-serif text-2xl md:text-3xl font-bold">Pizza Meio a Meio &amp; Bordas Recheadas</h3>
+          <p class="text-xs md:text-sm text-zinc-300 mt-1.5 max-w-xl">
+            Combine dois sabores na mesma pizza ou escolha borda de <strong>Catupiry Original, Cheddar, Cream Cheese ou Chocolate</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <button
+            type="button"
+            onclick="openHalfHalfPicker()"
+            class="px-6 py-3.5 rounded-full bg-brand-amber text-brand-dark text-[11px] tracking-[0.14em] uppercase font-extrabold hover:bg-brand-amberLight transition cursor-pointer"
+          >
+            Montar Meio a Meio
+          </button>
+          <a
+            href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20pedir%20uma%20pizza%20meio%20a%20meio."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-shine px-6 py-3.5 rounded-full bg-brand-whatsapp text-brand-dark text-[11px] tracking-[0.14em] uppercase font-extrabold hover:bg-brand-whatsappDark transition"
+          >
+            Pedir no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       5. SEÇÃO DE PROVA SOCIAL (AVALIAÇÕES — FUNDO ESCURO SOFISTICADO)
+       ========================================================= -->
+  <section id="avaliacoes" class="py-16 md:py-24 px-4 md:px-10 bg-brand-dark text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+        <div class="max-w-2xl">
+          <span class="text-[10px] tracking-[0.26em] uppercase text-brand-amber font-bold bg-brand-amber/15 px-4 py-1.5 rounded-full">
+            Prova Social Real
+          </span>
+          <h2 class="font-serif text-3xl md:text-5xl font-bold text-white mt-3 leading-tight">
+            Avaliação 4,8 de 5,0 pelos clientes de Cotia
+          </h2>
+          <p class="text-xs md:text-sm text-zinc-300 mt-2.5 leading-relaxed">
+            Mais de 233 avaliações reais elogiando a massa artesanal, o recheio generoso e a agilidade no delivery e drive-through.
+          </p>
+        </div>
+
+        <div class="bg-brand-darkCard border border-white/10 rounded-3xl p-5 flex items-center gap-5 shrink-0">
+          <div class="text-center">
+            <span class="font-serif text-4xl md:text-5xl font-bold text-brand-amber block leading-none">4,8</span>
+            <span class="text-[11px] text-zinc-400 mt-1 block">de 5,0</span>
+          </div>
+          <div class="h-11 w-px bg-white/10"></div>
+          <div>
+            <div class="flex items-center gap-1 text-brand-amber text-base">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-xs font-bold text-white mt-1">233 avaliações reais</p>
+            <p class="text-[11px] text-zinc-400">Clientes verificados em Cotia, SP</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-on-scroll grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="wil-card rounded-3xl bg-brand-darkCard border border-white/10 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-brand-amber text-sm">★★★★★</span>
+              <span class="text-[10px] uppercase tracking-wider text-zinc-400 bg-white/5 px-2.5 py-1 rounded-full">Delivery</span>
+            </div>
+            <p class="text-xs md:text-sm text-zinc-200 leading-relaxed italic">
+              “Melhor pizza artesanal de Cotia! Massa leve, borda crocante e muito bem recheada. Pedi a Frango com Catupiry e chegou super rápido e bem quentinha.”
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-red to-brand-amber flex items-center justify-center font-bold text-xs text-white">RM</div>
+            <div>
+              <h4 class="text-xs font-bold text-white">Rafael Mendes</h4>
+              <p class="text-[11px] text-zinc-400">Jardim Lavapés • Cotia, SP</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="wil-card rounded-3xl bg-brand-darkCard border border-white/10 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-brand-amber text-sm">★★★★★</span>
+              <span class="text-[10px] uppercase tracking-wider text-zinc-400 bg-white/5 px-2.5 py-1 rounded-full">Drive-Through</span>
+            </div>
+            <p class="text-xs md:text-sm text-zinc-200 leading-relaxed italic">
+              “O Drive-Through na Rua Sumaré é prático demais! Mando mensagem no WhatsApp voltando para casa e retiro sem sair do carro. Atendimento impecável.”
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-amber to-brand-red flex items-center justify-center font-bold text-xs text-white">CA</div>
+            <div>
+              <h4 class="text-xs font-bold text-white">Camila Almeida</h4>
+              <p class="text-[11px] text-zinc-400">Granja Viana • Cotia, SP</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="wil-card rounded-3xl bg-brand-darkCard border border-white/10 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-brand-amber text-sm">★★★★★</span>
+              <span class="text-[10px] uppercase tracking-wider text-zinc-400 bg-white/5 px-2.5 py-1 rounded-full">Salão</span>
+            </div>
+            <p class="text-xs md:text-sm text-zinc-200 leading-relaxed italic">
+              “Ambiente muito gostoso para ir com a família. A Calabresa Especial e a pizza doce de Chocolate com Morango são sensacionais e com preço muito justo.”
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-red to-zinc-700 flex items-center justify-center font-bold text-xs text-white">LS</div>
+            <div>
+              <h4 class="text-xs font-bold text-white">Lucas &amp; Fernanda Souza</h4>
+              <p class="text-[11px] text-zinc-400">Centro • Cotia, SP</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. LOCALIZAÇÃO, HORÁRIOS E CONTATO
+       ========================================================= -->
+  <section id="localizacao" class="py-16 md:py-24 px-4 md:px-10 max-w-7xl mx-auto">
+    <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-12">
+      <span class="text-[10px] tracking-[0.26em] uppercase text-brand-red font-bold bg-brand-red/10 px-4 py-1.5 rounded-full">
+        Localização &amp; Horários
+      </span>
+      <h2 class="font-serif text-3xl md:text-5xl font-bold text-brand-dark mt-3 mb-3">
+        Onde encontrar a Wil Pizzas
+      </h2>
+      <p class="text-xs md:text-sm text-zinc-600">
+        R. Sumaré, 650 - Jardim Lavapés das Graças, Cotia - SP, CEP 06700-571
+      </p>
+    </div>
+
+    <div class="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+      <!-- Coluna Esquerda: Horário Inteligente, Endereço e Telefones -->
+      <div class="lg:col-span-5 flex flex-col justify-between gap-5">
+        <!-- Horário com indicador ao vivo -->
+        <div class="rounded-3xl bg-white border border-zinc-200/80 p-6 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[10px] tracking-[0.18em] uppercase font-bold text-zinc-500">Funcionamento</span>
+            <span id="store-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700">
+              <span id="store-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="store-status-text">Verificando...</span>
+            </span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-brand-dark">Aberto todos os dias</h3>
+          <p class="text-base font-bold text-brand-red mt-0.5">Das 18h30 às 23h30</p>
+          <p class="text-xs text-zinc-500 mt-1">Salão, Delivery, Retirada no Balcão e Drive-Through.</p>
+        </div>
+
+        <!-- Endereço + Botões Google Maps & Waze -->
+        <div class="rounded-3xl bg-white border border-zinc-200/80 p-6 shadow-xs">
+          <span class="text-[10px] tracking-[0.18em] uppercase font-bold text-zinc-500 block mb-1.5">Endereço</span>
+          <h3 class="font-serif text-xl font-bold text-brand-dark">R. Sumaré, 650 - Jardim Lavapés das Graças</h3>
+          <p class="text-xs text-zinc-600 mt-1">Cotia - SP, CEP 06700-571</p>
+
+          <div class="grid grid-cols-2 gap-3 mt-5">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=R.+Sumar%C3%A9%2C+650+-+Jardim+Lavap%C3%A9s+das+Gra%C3%A7as%2C+Cotia+-+SP%2C+06700-571"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3 px-4 rounded-xl bg-brand-dark text-white text-center text-xs font-bold hover:bg-zinc-800 transition"
+            >
+              Google Maps
+            </a>
+            <a
+              href="https://waze.com/ul?q=R.%20Sumar%C3%A9%2C%20650%20-%20Jardim%20Lavap%C3%A9s%20das%20Gra%C3%A7as%2C%20Cotia%20-%20SP"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3 px-4 rounded-xl bg-sky-500/15 text-sky-900 text-center text-xs font-bold hover:bg-sky-500/25 transition"
+            >
+              Abrir no Waze
+            </a>
+          </div>
+        </div>
+
+        <!-- Telefones / WhatsApp -->
+        <div class="rounded-3xl bg-white border border-zinc-200/80 p-6 shadow-xs space-y-3">
+          <span class="text-[10px] tracking-[0.18em] uppercase font-bold text-zinc-500 block">Telefones &amp; WhatsApp</span>
+
+          <a
+            href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20fazer%20um%20pedido."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between p-3.5 rounded-2xl bg-brand-whatsapp/15 hover:bg-brand-whatsapp/25 border border-brand-whatsapp/35 transition"
+          >
+            <div>
+              <span class="text-[10px] uppercase font-bold text-emerald-800 block">WhatsApp Principal</span>
+              <span class="text-sm font-extrabold text-brand-dark">(11) 98837-0607</span>
+            </div>
+            <span class="text-xs font-extrabold text-emerald-800">Pedir →</span>
+          </a>
+
+          <a
+            href="https://wa.me/5511991807731?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20fazer%20um%20pedido."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-100 hover:bg-zinc-200/80 transition"
+          >
+            <div>
+              <span class="text-[10px] uppercase font-bold text-zinc-500 block">WhatsApp Secundário</span>
+              <span class="text-sm font-bold text-brand-dark">(11) 99180-7731</span>
+            </div>
+            <span class="text-xs font-bold text-zinc-700">Chamar →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Mapa Interativo Embutido -->
+      <div class="lg:col-span-7 min-h-[380px] rounded-3xl overflow-hidden border border-zinc-200/80 shadow-sm bg-zinc-200">
+        <iframe
+          title="Localização Wil Pizzas Cotia SP"
+          src="https://maps.google.com/maps?q=R.%20Sumar%C3%A9%2C%20650%20-%20Jardim%20Lavap%C3%A9s%20das%20Gra%C3%A7as%2C%20Cotia%20-%20SP%2C%2006700-571&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full min-h-[380px] border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. RODAPÉ & BOTÃO FLUTUANTE WHATSAPP
+       ========================================================= -->
+  <footer class="bg-brand-dark text-zinc-400 px-4 md:px-10 pt-14 pb-24 md:pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-red to-brand-amber flex items-center justify-center text-white font-bold">
+            W
+          </div>
+          <span class="font-serif text-xl tracking-[0.22em] font-bold text-white">WIL PIZZAS</span>
+        </div>
+        <p class="text-xs text-zinc-400 leading-relaxed max-w-sm">
+          Pizzaria artesanal em Cotia, SP. Massa fresca de fermentação perfeita, ingredientes selecionados e atendimento acolhedor todos os dias.
+        </p>
+        <p class="text-xs font-bold text-brand-amber mt-3">⭐ 4,8 estrelas • 233 avaliações reais</p>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-lg font-bold text-white mb-3">Navegação Rápida</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#inicio" class="hover:text-brand-amber transition">Início</a></li>
+          <li><a href="#cardapio" class="hover:text-brand-amber transition">Cardápio Artesanal</a></li>
+          <li><a href="#como-pedir" class="hover:text-brand-amber transition">Como Pedir (Delivery / Drive-Through)</a></li>
+          <li><a href="#avaliacoes" class="hover:text-brand-amber transition">Avaliações de Clientes</a></li>
+          <li><a href="#localizacao" class="hover:text-brand-amber transition">Localização &amp; Horários</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-lg font-bold text-white mb-3">Endereço &amp; Contato</h4>
+        <ul class="space-y-2 text-xs">
+          <li>R. Sumaré, 650 - Jardim Lavapés das Graças</li>
+          <li>Cotia - SP • CEP 06700-571</li>
+          <li>Aberto todos os dias: 18h30 às 23h30</li>
+          <li class="pt-1">
+            <a href="https://wa.me/5511988370607" target="_blank" rel="noopener noreferrer" class="text-brand-whatsapp font-bold hover:underline">
+              WhatsApp: (11) 98837-0607
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/5511991807731" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-brand-amber transition">
+              WhatsApp 2: (11) 99180-7731
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 text-center text-[11px] text-zinc-500">
+      © <span id="current-year">2026</span> Wil Pizzas — Cotia, SP. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante Fixo WhatsApp -->
+  <a
+    href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20fazer%20um%20pedido."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Pedir pelo WhatsApp Wil Pizzas"
+    class="whatsapp-float-pulse fixed bottom-20 md:bottom-7 right-4 md:right-7 z-40 flex items-center gap-2.5 bg-brand-whatsapp hover:bg-brand-whatsappDark text-brand-dark font-extrabold px-4 py-3.5 rounded-full transition-transform"
+  >
+    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+    </svg>
+    <span class="hidden sm:inline text-xs tracking-wide uppercase">Pedir Agora</span>
+  </a>
+
+  <!-- Barra Fixa Inferior Mobile (Quando há itens na sacola) -->
+  <div id="mobile-bag-bar" class="hidden fixed bottom-3 left-3 right-3 z-40">
+    <button
+      type="button"
+      onclick="openCartDrawer()"
+      class="w-full py-3.5 px-5 rounded-2xl bg-brand-dark text-white shadow-2xl flex items-center justify-between active:scale-[0.99] transition border border-brand-amber/40"
+    >
+      <div class="flex items-center gap-3">
+        <span id="mobile-bar-qty" class="w-7 h-7 rounded-full bg-brand-amber text-brand-dark text-xs font-extrabold flex items-center justify-center">0</span>
+        <span class="text-[11px] tracking-[0.16em] uppercase font-bold">Ver Sacola</span>
+      </div>
+      <span id="mobile-bar-total" class="font-serif text-lg font-bold text-brand-amber">R$ 0,00</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE PIZZA MEIO A MEIO
+       ========================================================= -->
+  <div id="half-picker-backdrop" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-brand-light text-brand-dark rounded-3xl shadow-2xl border border-zinc-200 overflow-hidden">
+      <div class="px-6 py-4 bg-brand-dark text-white flex items-center justify-between">
+        <div>
+          <span class="text-[9px] tracking-[0.22em] uppercase text-brand-amber font-bold block">Personalize sua Pizza</span>
+          <h3 class="font-serif text-2xl font-bold">Escolha 2 Sabores</h3>
+        </div>
+        <button type="button" onclick="closeHalfHalfPicker()" class="w-8 h-8 rounded-full bg-white/15 text-white hover:bg-brand-amber hover:text-brand-dark transition flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-zinc-600">Selecione <strong>2 sabores</strong> para montar sua pizza grande (8 fatias):</p>
+        <div id="half-options-list" class="grid grid-cols-1 gap-2 max-h-60 overflow-y-auto">
+          <!-- Renderizado via JS -->
+        </div>
+        <button
+          type="button"
+          onclick="confirmHalfHalfSelection()"
+          class="w-full py-3.5 rounded-full bg-brand-red text-white text-[11px] tracking-[0.16em] uppercase font-bold hover:bg-brand-redDark transition shadow-lg cursor-pointer"
+        >
+          Adicionar Pizza Meio a Meio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GAVETA DE SACOLA & ENVIO PARA WHATSAPP
+       ========================================================= -->
+  <div id="cart-backdrop" onclick="closeCartDrawer()" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition-opacity"></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed z-50 bg-brand-light text-brand-dark shadow-2xl transition-transform duration-300 ease-out flex flex-col
+           bottom-0 left-0 right-0 max-h-[88vh] rounded-t-3xl translate-y-full
+           md:top-0 md:bottom-0 md:left-auto md:right-0 md:w-full md:max-w-md md:max-h-screen md:rounded-none md:translate-y-0 md:translate-x-full"
+  >
+    <div class="mobile-flex justify-center pt-3 pb-1">
+      <div class="w-10 h-1 rounded-full bg-zinc-300"></div>
+    </div>
+
+    <div class="px-6 py-4 border-b border-zinc-200 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl font-bold">Seu Pedido Wil Pizzas</h3>
+        <p class="text-[11px] text-zinc-500">Envie seu pedido pronto direto no WhatsApp</p>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-zinc-200/80 flex items-center justify-center text-brand-dark hover:bg-brand-dark hover:text-white transition cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Modalidade -->
+    <div class="px-6 pt-4">
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-zinc-200/80">
+        <button type="button" id="mode-delivery-btn" onclick="setDeliveryMode('delivery')" class="py-2 rounded-full text-[10px] tracking-[0.12em] uppercase font-bold bg-brand-red text-white transition cursor-pointer">
+          Delivery
+        </button>
+        <button type="button" id="mode-pickup-btn" onclick="setDeliveryMode('pickup')" class="py-2 rounded-full text-[10px] tracking-[0.12em] uppercase font-bold text-brand-dark transition cursor-pointer">
+          Balcão
+        </button>
+        <button type="button" id="mode-drive-btn" onclick="setDeliveryMode('drive')" class="py-2 rounded-full text-[10px] tracking-[0.12em] uppercase font-bold text-brand-dark transition cursor-pointer">
+          Drive-Thru
+        </button>
+      </div>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-4 space-y-3">
+      <!-- Renderizado via JS -->
+    </div>
+
+    <div id="cart-footer" class="p-6 border-t border-zinc-200 bg-zinc-100/80 space-y-3">
+      <div>
+        <input
+          type="text"
+          id="order-address-input"
+          placeholder="Seu bairro/endereço ou observação (ex: Borda Catupiry)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zinc-300 text-xs text-brand-dark focus:outline-none focus:border-brand-red"
+        />
+      </div>
+
+      <div class="flex justify-between text-xs text-zinc-600">
+        <span>Modalidade</span>
+        <strong id="cart-mode-label" class="text-brand-dark">Delivery em Cotia</strong>
+      </div>
+      <div class="flex justify-between text-base font-bold text-brand-dark pt-2 border-t border-zinc-200">
+        <span>Total Estimado</span>
+        <span id="cart-total" class="font-serif text-2xl text-brand-red">R$ 0,00</span>
+      </div>
+
+      <button
+        type="button"
+        onclick="sendOrderToWhatsApp()"
+        class="btn-shine w-full py-3.5 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-brand-dark text-[11px] tracking-[0.16em] uppercase font-extrabold transition shadow-lg cursor-pointer flex items-center justify-center gap-2"
+      >
+        <span>Enviar Pedido no WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast de Confirmação -->
+  <div id="toast-box" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-all duration-300">
+    <div id="toast-message" class="px-5 py-2.5 rounded-full bg-brand-dark text-white text-xs tracking-[0.08em] shadow-xl border border-brand-amber/50">
+      Pizza adicionada à sacola!
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT COMPLETO (HERO, CARDÁPIO, SACOLA, HORÁRIO & SOM)
+       ========================================================= -->
+  <script>
+    const WHATSAPP_MAIN = '5511988370607';
+
+    /* ---------------------------------------------------------
+       1. MOTOR SONORO SUTIL (MÚSICA AMBIENTE + CLIQUES)
+       --------------------------------------------------------- */
+    const SoundEngine = (function () {
+      let ctx = null;
+      let musicGain = null;
+      let sfxGain = null;
+      let isMusicEnabled = true;
+      let ambientTimer = null;
+      let barIndex = 0;
+
+      const progressions = [
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 349.23],
+        [196.00, 246.94, 293.66, 392.00]
+      ];
+
+      function initContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          ctx = new AudioCtx();
+
+          musicGain = ctx.createGain();
+          musicGain.gain.value = isMusicEnabled ? 0.25 : 0.0001;
+          musicGain.connect(ctx.destination);
+
+          sfxGain = ctx.createGain();
+          sfxGain.gain.value = 0.35;
+          sfxGain.connect(ctx.destination);
+        }
+
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().then(() => {
+            if (isMusicEnabled && !ambientTimer) startAmbientLoop();
+          }).catch(() => {});
+        } else if (ctx && ctx.state === 'running' && isMusicEnabled && !ambientTimer) {
+          startAmbientLoop();
+        }
+      }
+
+      function playBar() {
+        if (!ctx || !isMusicEnabled || ctx.state !== 'running') return;
+        const now = ctx.currentTime;
+        const chord = progressions[barIndex % progressions.length];
+        chord.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+          gain.gain.linearRampToValueAtTime(0.05, now + idx * 0.14 + 0.3);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.5);
+          osc.connect(gain);
+          gain.connect(musicGain);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + 2.55);
+        });
+        barIndex = (barIndex + 1) % 16;
+      }
+
+      function startAmbientLoop() {
+        stopAmbientLoop();
+        if (!ctx || !isMusicEnabled) return;
+        playBar();
+        ambientTimer = setInterval(playBar, 2700);
+      }
+
+      function stopAmbientLoop() {
+        if (ambientTimer) {
+          clearInterval(ambientTimer);
+          ambientTimer = null;
+        }
+      }
+
+      function toggleMusic() {
+        initContext();
+        isMusicEnabled = !isMusicEnabled;
+        playClick();
+        if (ctx && musicGain) {
+          const now = ctx.currentTime;
+          musicGain.gain.cancelScheduledValues(now);
+          if (isMusicEnabled) {
+            musicGain.gain.setValueAtTime(0.25, now);
+            startAmbientLoop();
+          } else {
+            musicGain.gain.setValueAtTime(0.0001, now);
+            stopAmbientLoop();
+          }
+        }
+        return isMusicEnabled;
+      }
+
+      function playClick() {
+        initContext();
+        if (!ctx || !sfxGain) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(300, now + 0.05);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.connect(gain);
+        gain.connect(sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      }
+
+      function playAdd() {
+        initContext();
+        if (!ctx || !sfxGain) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.045);
+          gain.gain.setValueAtTime(0.12, now + i * 0.045);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.15);
+          osc.connect(gain);
+          gain.connect(sfxGain);
+          osc.start(now + i * 0.045);
+          osc.stop(now + i * 0.045 + 0.16);
+        });
+      }
+
+      ['pointerdown', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, () => initContext(), { passive: true });
+      });
+
+      return { toggleMusic, playClick, playAdd };
+    })();
+
+    function toggleMusic() {
+      const active = SoundEngine.toggleMusic();
+      document.querySelectorAll('.music-toggle-btn').forEach((btn) => {
+        btn.textContent = active ? 'SOM: ON' : 'SOM: OFF';
+      });
+    }
+
+    /* ---------------------------------------------------------
+       2. HERO SLIDESHOW INTERATIVO
+       --------------------------------------------------------- */
+    const heroSlides = [
+      {
+        eyebrow: 'Forno Artesanal · Massa Fresca em Cotia',
+        word: 'ARTESANAL',
+        subtitle: 'Ingredientes selecionados, massa de fermentação perfeita e opções para todos os gostos — de R$ 20 a R$ 120.',
+        image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=85',
+        miniTitle: 'Margherita Artesanal',
+        miniImg: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=300&q=80',
+        featuredId: 2
+      },
+      {
+        eyebrow: 'Recheio Generoso & Queijo Derretendo',
+        word: 'SABORES',
+        subtitle: 'Das clássicas tradicionais às especiais da casa, com bordas recheadas e entrega térmica em Cotia.',
+        image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=1800&q=85',
+        miniTitle: 'Calabresa Especial',
+        miniImg: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=300&q=80',
+        featuredId: 1
+      },
+      {
+        eyebrow: 'Salão, Delivery, Balcão ou Drive-Through',
+        word: 'QUENTINHA',
+        subtitle: 'Peça pelo WhatsApp e receba na sua mesa ou retire sem sair do carro na R. Sumaré, 650.',
+        image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1800&q=85',
+        miniTitle: 'Frango com Catupiry',
+        miniImg: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80',
+        featuredId: 3
+      }
+    ];
+
+    let currentHeroIndex = 0;
+
+    function updateHeroUI() {
+      const slide = heroSlides[currentHeroIndex];
+      const counterText = `0${currentHeroIndex + 1} / 0${heroSlides.length}`;
+
+      const bgDesktop = document.getElementById('hero-bg-desktop');
+      const bgMobile = document.getElementById('hero-bg-mobile');
+      [bgDesktop, bgMobile].forEach((img) => {
+        if (!img) return;
+        img.style.opacity = '0.25';
+        setTimeout(() => {
+          img.src = slide.image;
+          img.style.opacity = '';
+        }, 160);
+      });
+
+      const triggerAnim = (id, animClass) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove(animClass);
+        void el.offsetWidth;
+        el.classList.add(animClass);
+      };
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setTxt('hero-eyebrow-desktop', slide.eyebrow);
+      setTxt('hero-counter-desktop', counterText);
+      setTxt('hero-giant-desktop', slide.word);
+      setTxt('hero-subtitle-desktop', slide.subtitle);
+      setTxt('hero-mini-title', slide.miniTitle);
+      const miniImg = document.getElementById('hero-mini-img');
+      if (miniImg) miniImg.src = slide.miniImg;
+
+      triggerAnim('hero-giant-desktop', 'animate-hero-word');
+      triggerAnim('hero-subtitle-desktop', 'animate-fade-up');
+
+      setTxt('hero-eyebrow-mobile', slide.eyebrow);
+      setTxt('hero-counter-mobile', counterText);
+      setTxt('hero-giant-mobile', slide.word);
+      setTxt('hero-subtitle-mobile', slide.subtitle);
+      triggerAnim('hero-giant-mobile', 'animate-hero-word');
+      triggerAnim('hero-subtitle-mobile', 'animate-fade-up');
+    }
+
+    function nextHeroSlide() {
+      SoundEngine.playClick();
+      currentHeroIndex = (currentHeroIndex + 1) % heroSlides.length;
+      updateHeroUI();
+    }
+
+    function prevHeroSlide() {
+      SoundEngine.playClick();
+      currentHeroIndex = (currentHeroIndex - 1 + heroSlides.length) % heroSlides.length;
+      updateHeroUI();
+    }
+
+    function quickAddFeatured() {
+      const slide = heroSlides[currentHeroIndex];
+      addToCart(slide.featuredId);
+    }
+
+    (function initHeroSwipe() {
+      const heroEl = document.getElementById('inicio');
+      if (!heroEl) return;
+      let startX = 0;
+      let isDragging = false;
+
+      heroEl.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        startX = e.clientX;
+        isDragging = true;
+      });
+
+      heroEl.addEventListener('pointerup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diff = e.clientX - startX;
+        if (Math.abs(diff) > 45) {
+          if (diff < 0) nextHeroSlide();
+          else prevHeroSlide();
+        }
+      });
+    })();
+
+    /* ---------------------------------------------------------
+       3. CARDÁPIO INTERATIVO & SACOLA WHATSAPP
+       --------------------------------------------------------- */
+    const menuItems = [
+      {
+        id: 1,
+        name: 'Calabresa Especial',
+        category: 'Tradicionais',
+        price: 54.00,
+        priceLabel: 'R$ 54,00',
+        subLabel: 'Brotinho R$ 28',
+        description: 'Molho de tomate artesanal, calabresa fatiada de primeira, cebola roxa caramelizada, azeitonas pretas e orégano.',
+        image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80',
+        badge: 'Mais Pedida'
+      },
+      {
+        id: 2,
+        name: 'Margherita Artesanal',
+        category: 'Tradicionais',
+        price: 52.00,
+        priceLabel: 'R$ 52,00',
+        subLabel: 'Brotinho R$ 26',
+        description: 'Molho de tomates pelati, muçarela especial derretida, rodelas de tomate fresco, folhas de manjericão e azeite.',
+        image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
+        badge: 'Clássica'
+      },
+      {
+        id: 3,
+        name: 'Frango com Catupiry',
+        category: 'Especiais',
+        price: 64.00,
+        priceLabel: 'R$ 64,00',
+        subLabel: 'Brotinho R$ 32',
+        description: 'Peito de frango desfiado temperado na casa, coberto com generosas camadas do legítimo Catupiry Original.',
+        image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
+        badge: 'Sucesso Cotia'
+      },
+      {
+        id: 4,
+        name: 'Quatro Queijos',
+        category: 'Especiais',
+        price: 66.00,
+        priceLabel: 'R$ 66,00',
+        subLabel: 'Brotinho R$ 34',
+        description: 'Combinação cremosa de muçarela, provolone defumado, parmesão ralado na hora e Catupiry Original.',
+        image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
+        badge: 'Super Cremosa'
+      },
+      {
+        id: 5,
+        name: 'Portuguesa Completa',
+        category: 'Tradicionais',
+        price: 62.00,
+        priceLabel: 'R$ 62,00',
+        subLabel: 'Brotinho R$ 31',
+        description: 'Presunto selecionado, muçarela derretida, ovos cozidos, cebola fatiada, ervilhas frescas, palmito e azeitonas.',
+        image: 'https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80',
+        badge: 'Bem Recheada'
+      },
+      {
+        id: 6,
+        name: 'Carne Seca com Cream Cheese',
+        category: 'Especiais',
+        price: 78.00,
+        priceLabel: 'R$ 78,00',
+        subLabel: 'Família até R$ 120',
+        description: 'Carne seca desfiada e acebolada no ponto certo, coberta com muçarela especial e cream cheese cremoso.',
+        image: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=800&q=80',
+        badge: 'Chef Recomenda'
+      },
+      {
+        id: 7,
+        name: 'Chocolate com Morango',
+        category: 'Doces',
+        price: 56.00,
+        priceLabel: 'R$ 56,00',
+        subLabel: 'Brotinho R$ 28',
+        description: 'Massa doce crocante com camada generosa de chocolate ao leite cremoso derretido e morangos frescos fatiados.',
+        image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+        badge: 'Doce Favorita'
+      },
+      {
+        id: 8,
+        name: 'Brotinho Individual Artesanal',
+        category: 'Brotinhos',
+        price: 20.00,
+        priceLabel: 'R$ 20,00',
+        subLabel: 'A partir de R$ 20',
+        description: 'Tamanho individual (4 fatias quentinhas) nos sabores Muçarela, Calabresa, Margherita ou Milho com Catupiry.',
+        image: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80',
+        badge: 'A partir de R$ 20'
+      },
+      {
+        id: 9,
+        name: 'Refrigerantes 2L & Sucos',
+        category: 'Bebidas',
+        price: 14.00,
+        priceLabel: 'R$ 7 a R$ 16',
+        subLabel: 'Bebidas Geladas',
+        description: 'Coca-Cola, Guaraná Antarctica, Fanta 2L, latas 350ml e sucos naturais bem gelados para acompanhar.',
+        image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80',
+        badge: 'Geladíssimas'
+      }
+    ];
+
+    let activeCategory = 'Todas';
+    let cart = [];
+    let deliveryMode = 'delivery';
+    let selectedHalves = ['Calabresa Especial', 'Frango com Catupiry'];
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove('opacity-0');
+      box.classList.add('opacity-100');
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => {
+        box.classList.remove('opacity-100');
+        box.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('category-filters');
+      if (!container) return;
+      const categories = ['Todas', 'Tradicionais', 'Especiais', 'Doces', 'Brotinhos', 'Bebidas'];
+      container.innerHTML = categories.map((cat) => {
+        const isActive = cat === activeCategory;
+        const label = cat === 'Brotinhos' ? 'Brotinhos (R$ 20+)' : cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="px-5 py-2.5 rounded-full text-[11px] tracking-[0.12em] uppercase font-bold whitespace-nowrap transition cursor-pointer ${
+              isActive
+                ? 'bg-brand-red text-white shadow-md shadow-brand-red/25'
+                : 'bg-zinc-200/80 text-brand-dark hover:bg-brand-amber/30'
+            }"
+          >
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      SoundEngine.playClick();
+      activeCategory = cat;
+      renderCategories();
+      renderMenuGrid();
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById('menu-grid');
+      if (!grid) return;
+      const filtered = activeCategory === 'Todas'
+        ? menuItems
+        : menuItems.filter((item) => item.category === activeCategory);
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const waMsg = encodeURIComponent(`Olá, Wil Pizzas! Gostaria de pedir a pizza ${item.name}.`);
+        const waHref = `https://wa.me/${WHATSAPP_MAIN}?text=${waMsg}`;
+
+        return `
+          <article
+            style="animation-delay: ${idx * 55}ms"
+            class="wil-card animate-fade-up rounded-3xl bg-white/95 backdrop-blur-xs border border-zinc-200/80 overflow-hidden shadow-xs flex flex-col justify-between"
+          >
+            <div>
+              <div class="relative h-56 overflow-hidden bg-zinc-200">
+                <img
+                  src="${item.image}"
+                  alt="${item.name}"
+                  onerror="this.src='https://placehold.co/600x400/27272A/F59E0B?text=${encodeURIComponent(item.name)}'"
+                  class="wil-card-img w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-brand-dark/90 text-brand-amber text-[10px] tracking-[0.14em] uppercase font-bold">
+                  ${item.badge}
+                </span>
+                <span class="absolute bottom-3 left-3.5 text-white/90 text-xs font-semibold">
+                  ${item.category}
+                </span>
+              </div>
+
+              <div class="p-6 pb-4">
+                <h3 class="font-serif text-2xl font-bold text-brand-dark leading-snug">${item.name}</h3>
+                <p class="text-xs text-zinc-600 mt-2 leading-relaxed">${item.description}</p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-3 border-t border-zinc-100 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] text-zinc-500 block">${item.subLabel}</span>
+                <span class="font-serif text-2xl font-bold text-brand-dark">${item.priceLabel}</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="addToCart(${item.id})"
+                  title="Adicionar à sacola"
+                  class="w-10 h-10 rounded-full border border-zinc-300 hover:border-brand-red text-brand-dark hover:text-brand-red font-bold text-base flex items-center justify-center transition cursor-pointer"
+                >
+                  +
+                </button>
+                <a
+                  href="${waHref}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-shine px-4 py-2.5 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-brand-dark text-[11px] tracking-[0.08em] uppercase font-extrabold transition shadow-sm"
+                >
+                  Pedir esta
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addToCart(itemId) {
+      const product = menuItems.find((p) => p.id === itemId);
+      if (!product) return;
+      SoundEngine.playAdd();
+      const existing = cart.find((c) => c.id === itemId && !c.customNote);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`${product.name} adicionada à sacola!`);
+    }
+
+    function updateItemQty(idx, delta) {
+      SoundEngine.playClick();
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function setDeliveryMode(mode) {
+      SoundEngine.playClick();
+      deliveryMode = mode;
+      const labels = {
+        delivery: 'Delivery em Cotia',
+        pickup: 'Retirada no Balcão (R. Sumaré, 650)',
+        drive: 'Drive-Through (Retirar no Carro)'
+      };
+      const modeLbl = document.getElementById('cart-mode-label');
+      if (modeLbl) modeLbl.textContent = labels[mode];
+
+      ['delivery', 'pickup', 'drive'].forEach((m) => {
+        const btn = document.getElementById(`mode-${m}-btn`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = 'py-2 rounded-full text-[10px] tracking-[0.12em] uppercase font-bold bg-brand-red text-white transition cursor-pointer';
+        } else {
+          btn.className = 'py-2 rounded-full text-[10px] tracking-[0.12em] uppercase font-bold text-brand-dark transition cursor-pointer';
+        }
+      });
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalVal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      document.querySelectorAll('.cart-badge-count').forEach((badge) => {
+        badge.textContent = totalQty;
+        if (totalQty > 0) {
+          badge.classList.remove('hidden', 'badge-pop');
+          void badge.offsetWidth;
+          badge.classList.add('badge-pop');
+        } else {
+          badge.classList.add('hidden');
+        }
+      });
+
+      const mobileBar = document.getElementById('mobile-bag-bar');
+      const isMobile = document.documentElement.getAttribute('data-device') === 'mobile';
+      if (mobileBar) {
+        if (isMobile && totalQty > 0) {
+          mobileBar.classList.remove('hidden');
+          document.getElementById('mobile-bar-qty').textContent = totalQty;
+          document.getElementById('mobile-bar-total').textContent = formatBRL(totalVal);
+        } else {
+          mobileBar.classList.add('hidden');
+        }
+      }
+
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+      if (!container) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <p class="font-serif text-2xl font-bold text-brand-dark mb-1">Sua sacola está vazia</p>
+            <p class="text-xs text-zinc-500 max-w-xs">Clique no "+" nos sabores do cardápio para montar seu pedido ou peça direto em cada pizza.</p>
+          </div>
+        `;
+        if (footer) footer.classList.add('hidden');
+      } else {
+        if (footer) footer.classList.remove('hidden');
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-zinc-200">
+            <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-lg font-bold text-brand-dark truncate">${item.name}</h4>
+              ${item.customNote ? `<p class="text-[10px] text-zinc-500 truncate">${item.customNote}</p>` : ''}
+              <p class="text-xs font-bold text-brand-red">${formatBRL(item.price * item.qty)}</p>
+            </div>
+            <div class="flex items-center gap-2 bg-zinc-100 rounded-full px-2 py-1">
+              <button type="button" onclick="updateItemQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-white text-brand-dark font-bold text-xs flex items-center justify-center cursor-pointer">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="updateItemQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-brand-red text-white font-bold text-xs flex items-center justify-center cursor-pointer">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const totalEl = document.getElementById('cart-total');
+      if (totalEl) totalEl.textContent = formatBRL(totalVal);
+    }
+
+    function openCartDrawer() {
+      SoundEngine.playClick();
+      document.getElementById('cart-backdrop')?.classList.remove('hidden');
+      document.getElementById('cart-drawer')?.classList.remove('translate-y-full', 'md:translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      SoundEngine.playClick();
+      document.getElementById('cart-backdrop')?.classList.add('hidden');
+      document.getElementById('cart-drawer')?.classList.add('translate-y-full', 'md:translate-x-full');
+    }
+
+    function sendOrderToWhatsApp() {
+      if (cart.length === 0) return;
+      SoundEngine.playAdd();
+      const modeNames = {
+        delivery: 'Delivery',
+        pickup: 'Retirada no Balcão',
+        drive: 'Drive-Through (no carro)'
+      };
+      const addressOrObs = (document.getElementById('order-address-input')?.value || '').trim();
+      const totalVal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      const lines = [
+        'Olá, Wil Pizzas! Gostaria de fazer o seguinte pedido:',
+        '',
+        ...cart.map((i) => `• ${i.qty}x ${i.name}${i.customNote ? ` (${i.customNote})` : ''} — ${formatBRL(i.price * i.qty)}`),
+        '',
+        `Modalidade: ${modeNames[deliveryMode]}`,
+        addressOrObs ? `Endereço / Obs.: ${addressOrObs}` : '',
+        `Total estimado: ${formatBRL(totalVal)}`
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${WHATSAPP_MAIN}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /* Meio a Meio */
+    function openHalfHalfPicker() {
+      SoundEngine.playClick();
+      renderHalfOptions();
+      document.getElementById('half-picker-backdrop')?.classList.remove('hidden');
+    }
+
+    function closeHalfHalfPicker() {
+      document.getElementById('half-picker-backdrop')?.classList.add('hidden');
+    }
+
+    function toggleHalfOption(name) {
+      SoundEngine.playClick();
+      const idx = selectedHalves.indexOf(name);
+      if (idx >= 0) {
+        selectedHalves.splice(idx, 1);
+      } else {
+        if (selectedHalves.length >= 2) {
+          showToast('Escolha 2 sabores! Desmarque um para trocar.');
+          return;
+        }
+        selectedHalves.push(name);
+      }
+      renderHalfOptions();
+    }
+
+    function renderHalfOptions() {
+      const container = document.getElementById('half-options-list');
+      if (!container) return;
+      const pizzaFlavors = menuItems.filter((i) => i.category !== 'Bebidas' && i.category !== 'Brotinhos');
+      container.innerHTML = pizzaFlavors.map((p) => {
+        const active = selectedHalves.includes(p.name);
+        return `
+          <button
+            type="button"
+            onclick="toggleHalfOption('${p.name}')"
+            class="px-4 py-2.5 rounded-xl border text-left text-xs font-bold flex items-center justify-between transition cursor-pointer ${
+              active
+                ? 'bg-brand-red text-white border-brand-red'
+                : 'bg-white text-brand-dark border-zinc-200 hover:border-brand-amber'
+            }"
+          >
+            <span>${p.name}</span>
+            <span>${active ? '✓' : '+'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function confirmHalfHalfSelection() {
+      if (selectedHalves.length < 2) {
+        showToast('Selecione 2 sabores para a pizza meio a meio.');
+        return;
+      }
+      SoundEngine.playAdd();
+      const p1 = menuItems.find((i) => i.name === selectedHalves[0]);
+      const p2 = menuItems.find((i) => i.name === selectedHalves[1]);
+      const price = Math.max(p1?.price || 60, p2?.price || 60);
+
+      cart.push({
+        id: 99,
+        name: 'Pizza Grande Meio a Meio',
+        customNote: `1/2 ${selectedHalves[0]} + 1/2 ${selectedHalves[1]}`,
+        price,
+        image: p1?.image || menuItems[0].image,
+        qty: 1
+      });
+      closeHalfHalfPicker();
+      updateCartUI();
+      openCartDrawer();
+      showToast('Pizza Meio a Meio adicionada!');
+    }
+
+    /* ---------------------------------------------------------
+       4. INGREDIENTES ARTESANAIS FLUTUANDO NO FUNDO CLARO
+       --------------------------------------------------------- */
+    (function spawnPizzaIngredients() {
+      const layer = document.getElementById('falling-ingredients-layer');
+      if (!layer) return;
+      const svgs = [
+        // Fatia de pizza
+        `<svg width="34" height="34" viewBox="-20 -20 40 40" fill="none" stroke="#B91C1C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 -10L14 0L-12 10Z" fill="#F59E0B" fill-opacity="0.22"/><circle cx="-4" cy="-2" r="2" fill="#B91C1C"/><circle cx="2" cy="1" r="1.8" fill="#B91C1C"/></svg>`,
+        // Folha de manjericão
+        `<svg width="30" height="30" viewBox="-20 -20 40 40" fill="#15803D" fill-opacity="0.22" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"><path d="M-12 8C-12 -6 4 -12 12 -12C12 -4 6 12 -8 12Z"/><path d="M-10 10L8 -8"/></svg>`,
+        // Rodela de tomate
+        `<svg width="32" height="32" viewBox="-20 -20 40 40" fill="none" stroke="#B91C1C" stroke-width="1.8"><circle cx="0" cy="0" r="13" fill="#B91C1C" fill-opacity="0.14"/><circle cx="0" cy="0" r="8"/><path d="M0 -8V8M-8 0H8"/></svg>`,
+        // Rolo de massa artesanal
+        `<svg width="34" height="34" viewBox="-20 -20 40 40" fill="none" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"><rect x="-11" y="-5" width="22" height="10" rx="3" fill="#F59E0B" fill-opacity="0.22"/><path d="M-16 0H-11M11 0H16"/></svg>`
+      ];
+
+      let html = '';
+      for (let i = 0; i < 36; i++) {
+        const leftPct = ((i * 21.3 + (i % 5) * 4.1) % 97).toFixed(1);
+        const dur = (13 + (i % 6) * 2.3).toFixed(1);
+        const delay = (-(i * 1.6)).toFixed(2);
+        const scale = (0.78 + (i % 4) * 0.14).toFixed(2);
+        const r0 = ((i * 41) % 360) - 180;
+        const r1 = r0 + (i % 2 === 0 ? 180 : -180);
+        const svg = svgs[i % svgs.length];
+        html += `<div class="falling-ingredient-item" style="left:${leftPct}%;--dur:${dur}s;--delay:${delay}s;--r0:${r0}deg;--r1:${r1}deg;transform:scale(${scale});">${svg}</div>`;
+      }
+      layer.innerHTML = html;
+    })();
+
+    /* ---------------------------------------------------------
+       5. NAVBAR SCROLL + SCROLL REVEAL + HORÁRIO AO VIVO (18h30-23h30)
+       --------------------------------------------------------- */
+    const desktopNavbar = document.getElementById('desktop-navbar');
+    function onScrollNavbar() {
+      if (!desktopNavbar) return;
+      if (window.scrollY > 36) {
+        desktopNavbar.classList.add('navbar-scrolled', 'py-3.5');
+        desktopNavbar.classList.remove('py-5');
+      } else {
+        desktopNavbar.classList.remove('navbar-scrolled', 'py-3.5');
+        desktopNavbar.classList.add('py-5');
+      }
+    }
+    window.addEventListener('scroll', onScrollNavbar, { passive: true });
+    onScrollNavbar();
+
+    const revealEls = document.querySelectorAll('.reveal-on-scroll');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => obs.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    function updateStoreStatus() {
+      const badge = document.getElementById('store-status-badge');
+      const dot = document.getElementById('store-status-dot');
+      const text = document.getElementById('store-status-text');
+      if (!badge || !dot || !text) return;
+
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const isOpen = mins >= (18 * 60 + 30) && mins <= (23 * 60 + 30);
+
+      if (isOpen) {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        text.textContent = 'Aberto agora • Até 23h30';
+      } else {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-900';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        text.textContent = 'Abre hoje às 18h30';
+      }
+    }
+
+    window.addEventListener('resize', updateCartUI);
+    renderCategories();
+    renderMenuGrid();
+    updateCartUI();
+    updateStoreStatus();
+    setInterval(updateStoreStatus, 60000);
+  </script>
+</body>
+</html>
