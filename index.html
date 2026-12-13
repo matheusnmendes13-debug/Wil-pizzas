@@ -7,10 +7,10 @@
   <title>Wil Pizzas | A Fatia Perfeita de Cotia - SP</title>
   <meta name="description" content="Massa artesanal assada na pedra, recheios generosos e opções de R$ 20 a R$ 120. Salão, Delivery e Drive-Through na R. Sumaré, 650 - Cotia, SP." />
 
-  <!-- Google Fonts: Oswald (Display) & Plus Jakarta Sans (UI / Corpo) -->
+  <!-- Google Fonts: Oswald (Display), Montserrat (Hero Monumental) & Plus Jakarta Sans (UI / Corpo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -72,24 +72,85 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Iluminação quente de forno sutil no Hero Desktop */
-    @media (min-width: 768px) {
-      .hero-oven-ambient {
-        background: radial-gradient(ellipse 58% 55% at 75% 48%, rgba(220, 38, 38, 0.14) 0%, rgba(245, 158, 11, 0.07) 36%, rgba(10, 10, 11, 0) 74%);
+    /* ==================== HERO CINEMATOGRÁFICO ==================== */
+    .hero-cinematic-stage {
+      background-color: #050506;
+    }
+
+    .hero-giant-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 0.88;
+      font-size: clamp(4.8rem, 16vw, 13.5rem);
+      user-select: none;
+    }
+
+    .vertical-rail {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    @keyframes scrollDot {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
       }
-      .hero-photo-mask {
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%),
-                            linear-gradient(to bottom, transparent 0%, black 10%, black 85%, transparent 100%);
-        -webkit-mask-composite: source-in;
-        mask-image: linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%),
-                    linear-gradient(to bottom, transparent 0%, black 10%, black 85%, transparent 100%);
-        mask-composite: intersect;
+      70% {
+        transform: translateY(10px);
+        opacity: 0.15;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+    }
+
+    .scroll-mouse-dot {
+      animation: scrollDot 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    /* ==================== CASCATA DE INGREDIENTES (ESTILO FUNDO WHATSAPP) ==================== */
+    .cascade-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 92%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 92%, transparent 100%);
+    }
+
+    .cascade-item {
+      position: absolute;
+      top: -120px;
+      will-change: transform;
+      animation-name: cascadeFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes cascadeFall {
+      0% {
+        transform: translate3d(0, -140px, 0) rotate(var(--rot-start, 0deg));
+        opacity: 0;
+      }
+      6% {
+        opacity: var(--item-opacity, 0.08);
+      }
+      92% {
+        opacity: var(--item-opacity, 0.08);
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 24px), calc(var(--fall-distance, 1800px)), 0) rotate(var(--rot-end, 180deg));
+        opacity: 0;
       }
     }
 
     /* Cards do cardápio */
     .menu-card {
-      background-color: #18181B;
+      background-color: rgba(24, 24, 27, 0.92);
+      backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.08);
       transition: transform 0.4s var(--ease-editorial), border-color 0.35s ease, box-shadow 0.4s var(--ease-editorial);
     }
@@ -175,6 +236,7 @@
         scroll-behavior: auto !important;
       }
       .reveal { opacity: 1 !important; transform: none !important; }
+      .cascade-item { animation: none !important; opacity: 0.05 !important; transform: none !important; }
     }
 
     /* Scrollbar desktop */
@@ -188,232 +250,195 @@
 </head>
 <body class="bg-bgBase text-white antialiased selection:bg-cheese selection:text-bgBase">
 
-  <!-- ==================== 1. NAVBAR LIMPA E ENXUTA ==================== -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 h-16 md:h-auto md:py-4 flex items-center transition-all duration-300 bg-bgBase/80 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none hairline-b md:border-b-0">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
-      <div class="flex items-center justify-between gap-4">
+  <!-- ==================== 1. NAVBAR MINIMALISTA (ESTILO REFERÊNCIA) ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 h-16 md:h-20 flex items-center transition-all duration-300 bg-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full">
+      <div class="grid grid-cols-3 items-center">
 
-        <!-- Logo Minimalista -->
-        <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
-          <div class="w-9 h-9 md:w-10 md:h-10 rounded-[10px] bg-card hairline flex items-center justify-center text-cheese group-hover:border-cheese/50 transition-colors">
-            <svg class="w-4 h-4 md:w-5 md:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3c.5 3.5-2.5 5.5-2.5 8.5a4.5 4.5 0 0 0 9 0c0-3-2-5.5-3.5-7.5 0 2-1 3-2 3.5C13 6 12.8 4.5 12 3Z"/>
-              <path d="M5 20h14"/>
-            </svg>
-          </div>
-          <div class="leading-none">
-            <span class="font-display text-xl md:text-2xl font-bold tracking-[0.06em] text-white block">
-              WIL <span class="text-cheese">PIZZAS</span>
-            </span>
-            <span class="hidden md:block text-[10px] font-semibold tracking-[0.26em] text-muted uppercase mt-1">
-              COTIA • SP
-            </span>
-          </div>
-        </a>
-
-        <!-- Pílula Central Translúcida (Desktop) -->
-        <nav aria-label="Navegação Principal" class="hidden lg:flex items-center bg-card/90 backdrop-blur-md hairline rounded-full p-1">
-          <a href="#inicio" data-nav="inicio" class="nav-link px-4 py-2 rounded-full text-[13px] font-semibold bg-cheese text-bgBase transition-colors">
-            Início
-          </a>
-          <a href="#cardapio" data-nav="cardapio" class="nav-link px-4 py-2 rounded-full text-[13px] font-medium text-zinc-300 hover:text-white transition-colors">
-            Cardápio
-          </a>
-          <a href="#modalidades" data-nav="modalidades" class="nav-link px-4 py-2 rounded-full text-[13px] font-medium text-zinc-300 hover:text-white transition-colors">
-            Modalidades
-          </a>
-          <a href="#avaliacoes" data-nav="avaliacoes" class="nav-link px-4 py-2 rounded-full text-[13px] font-medium text-zinc-300 hover:text-white transition-colors">
-            Avaliações
-          </a>
-          <a href="#localizacao" data-nav="localizacao" class="nav-link px-4 py-2 rounded-full text-[13px] font-medium text-zinc-300 hover:text-white transition-colors">
-            Localização
-          </a>
-        </nav>
-
-        <!-- Ações à Direita: Mobile (Sacola + Menu) | Desktop (Sacola + Pedir Agora) -->
-        <div class="flex items-center gap-2 md:gap-2.5 shrink-0">
-          <!-- Botão Sacola -->
-          <button
-            id="open-cart-btn"
-            type="button"
-            aria-label="Abrir sacola de pedido"
-            class="relative inline-flex items-center justify-center gap-2 w-10 h-10 md:w-auto md:h-auto md:px-3.5 md:py-2.5 bg-card hover:bg-zinc-900 hairline hover:border-cheese/40 text-zinc-200 rounded-[10px] text-xs font-semibold transition-colors"
-          >
-            <svg class="w-[18px] h-[18px] text-cheese" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
-            </svg>
-            <span class="hidden md:inline">Sacola</span>
-            <span
-              id="cart-count-badge"
-              class="tabular-nums absolute -top-1.5 -right-1.5 md:static inline-flex items-center justify-center min-w-[18px] h-[18px] md:min-w-[20px] md:h-5 px-1 rounded-[6px] bg-cheese text-bgBase text-[10px] md:text-[11px] font-bold"
-            >
-              0
-            </span>
-          </button>
-
-          <!-- Botão Pedir Agora (Desktop) -->
-          <a
-            href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20fazer%20um%20pedido."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hidden md:inline-flex items-center gap-2 bg-wa hover:bg-waHover text-bgBase font-bold text-[13px] px-5 py-2.5 rounded-[10px] transition-colors"
-          >
-            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
-              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.664-1.037-5.169-2.921-7.053A9.903 9.903 0 0 0 12.031 2zm5.822 14.289c-.246.693-1.428 1.326-1.984 1.409-.506.076-1.146.108-1.85-.115-.427-.136-.975-.318-1.677-.621-2.951-1.274-4.878-4.244-5.025-4.44-.147-.196-1.2-1.596-1.2-3.045 0-1.449.76-2.161 1.03-2.456.27-.295.589-.369.786-.369.196 0 .393.002.564.01.181.009.424-.069.663.506.246.59.835 2.038.909 2.186.074.147.123.319.025.516-.098.196-.147.319-.295.491-.147.172-.31.384-.442.516-.147.147-.301.307-.129.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.196.737-.86.934-1.155.196-.295.393-.246.663-.147.27.098 1.719.811 2.014.958.295.147.491.221.564.344.074.123.074.713-.172 1.406z"/>
-            </svg>
-            <span>Pedir Agora</span>
-          </a>
-
-          <!-- Botão Menu Hambúrguer (Mobile / Tablet) -->
+        <!-- Esquerda: Botão Menu Hambúrguer Minimalista -->
+        <div class="flex items-center justify-start">
           <button
             id="mobile-menu-btn"
             type="button"
-            aria-label="Abrir menu"
-            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[10px] bg-card hairline text-zinc-200 hover:text-cheese transition-colors"
+            aria-label="Abrir menu de navegação"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-[10px] text-white/90 hover:text-cheese hover:bg-white/[0.06] transition-colors"
           >
-            <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+            <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h12.5m-12.5 5.25h16.5"/>
             </svg>
-            <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
             </svg>
           </button>
         </div>
+
+        <!-- Centro: Logo Wil Pizzas Centralizado -->
+        <div class="flex items-center justify-center">
+          <a href="#inicio" class="inline-flex items-center gap-1.5 group focus:outline-none">
+            <span class="font-display text-xl sm:text-2xl font-bold tracking-[0.12em] uppercase text-white">
+              WIL<span class="text-cheese">/</span>PIZZAS
+            </span>
+          </a>
+        </div>
+
+        <!-- Direita: Busca + Sacola -->
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2.5">
+          <button
+            id="header-search-btn"
+            type="button"
+            aria-label="Buscar no cardápio"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-[10px] text-white/90 hover:text-cheese hover:bg-white/[0.06] transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+            </svg>
+          </button>
+
+          <button
+            id="open-cart-btn"
+            type="button"
+            aria-label="Abrir sacola de pedido"
+            class="relative inline-flex items-center justify-center w-10 h-10 rounded-[10px] text-white/90 hover:text-cheese hover:bg-white/[0.06] transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+            </svg>
+            <span
+              id="cart-count-badge"
+              class="tabular-nums absolute top-1 right-0.5 inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 rounded-full bg-cheese text-bgBase text-[10px] font-bold"
+            >
+              0
+            </span>
+          </button>
+        </div>
+
       </div>
     </div>
-  </header>
 
-  <!-- Painel Mobile Limpo e Espaçoso -->
-  <div id="mobile-menu" class="fixed inset-x-0 top-16 z-40 hidden lg:hidden bg-bgBase/98 backdrop-blur-2xl hairline-b shadow-2xl">
-    <div class="px-5 py-6 space-y-2">
-      <a href="#inicio" class="mobile-link flex items-center justify-between px-4 py-3.5 rounded-[12px] text-base font-semibold text-white bg-card hairline">
-        <span>Início</span><span class="text-cheese text-sm">→</span>
-      </a>
-      <a href="#cardapio" class="mobile-link flex items-center justify-between px-4 py-3.5 rounded-[12px] text-base font-medium text-zinc-200 hover:bg-card">
-        <span>Cardápio</span><span class="text-zinc-500 text-sm">→</span>
-      </a>
-      <a href="#modalidades" class="mobile-link flex items-center justify-between px-4 py-3.5 rounded-[12px] text-base font-medium text-zinc-200 hover:bg-card">
-        <span>Modalidades</span><span class="text-zinc-500 text-sm">→</span>
-      </a>
-      <a href="#avaliacoes" class="mobile-link flex items-center justify-between px-4 py-3.5 rounded-[12px] text-base font-medium text-zinc-200 hover:bg-card">
-        <span>Avaliações (4,8 ★)</span><span class="text-zinc-500 text-sm">→</span>
-      </a>
-      <a href="#localizacao" class="mobile-link flex items-center justify-between px-4 py-3.5 rounded-[12px] text-base font-medium text-zinc-200 hover:bg-card">
-        <span>Localização & Horários</span><span class="text-zinc-500 text-sm">→</span>
-      </a>
-
-      <div class="pt-4">
+    <!-- Menu Dropdown (Desktop e Mobile) -->
+    <div id="mobile-menu" class="hidden fixed top-16 md:top-20 left-0 right-0 bg-bgBase/95 backdrop-blur-xl hairline-b shadow-2xl px-5 sm:px-8 py-5">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-6 gap-2 items-center">
+        <a href="#inicio" class="mobile-link block px-4 py-3 rounded-[10px] text-sm font-semibold text-white bg-card hairline text-center">Início</a>
+        <a href="#cardapio" class="mobile-link block px-4 py-3 rounded-[10px] text-sm font-medium text-zinc-300 hover:bg-card hover:text-white transition-colors text-center">Cardápio</a>
+        <a href="#modalidades" class="mobile-link block px-4 py-3 rounded-[10px] text-sm font-medium text-zinc-300 hover:bg-card hover:text-white transition-colors text-center">Modalidades</a>
+        <a href="#avaliacoes" class="mobile-link block px-4 py-3 rounded-[10px] text-sm font-medium text-zinc-300 hover:bg-card hover:text-white transition-colors text-center">Avaliações</a>
+        <a href="#localizacao" class="mobile-link block px-4 py-3 rounded-[10px] text-sm font-medium text-zinc-300 hover:bg-card hover:text-white transition-colors text-center">Localização</a>
         <a
           href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20fazer%20um%20pedido."
           target="_blank"
           rel="noopener noreferrer"
-          class="w-full inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-waHover text-bgBase font-bold text-sm py-4 rounded-[12px] transition-colors"
+          class="mobile-link flex items-center justify-center gap-2 w-full bg-wa hover:bg-waHover text-bgBase font-bold text-sm py-3 rounded-[10px] transition-colors"
         >
-          <span>PEDIR NO WHATSAPP →</span>
+          <span>Pedir Agora →</span>
         </a>
       </div>
     </div>
-  </div>
+  </header>
 
-  <!-- ==================== 2. HERO DRAMÁTICO (MOBILE CINEMATOGRÁFICO | DESKTOP EDITORIAL) ==================== -->
-  <section id="inicio" class="relative md:min-h-[88vh] flex items-center pt-16 pb-12 md:pt-32 md:pb-20 hero-oven-ambient overflow-hidden">
-    <div class="w-full md:max-w-7xl md:mx-auto md:px-6 lg:px-8 relative z-10">
-      <div class="grid grid-cols-1 md:grid-cols-12 md:gap-8 lg:gap-6 items-center">
+  <!-- ==================== 2. HERO CINEMATOGRÁFICO (FIEL AO MODELO DE REFERÊNCIA) ==================== -->
+  <section id="inicio" class="hero-cinematic-stage relative min-h-[100svh] flex flex-col justify-between pt-20 pb-8 md:pt-24 md:pb-10 overflow-hidden">
 
-        <!-- Foto Principal: Topo Full-Bleed no Mobile (order-1) | Direita Panorâmica no Desktop (md:order-2) -->
-        <div class="order-1 md:order-2 md:col-span-6 relative">
-          <div class="relative w-full h-[270px] sm:h-[340px] md:h-auto md:aspect-[16/12] overflow-hidden md:hero-photo-mask bg-bgBase">
+    <!-- Fundo Profundo com Foto Desfocada + Vinheta Escura -->
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1600&q=80"
+        alt=""
+        aria-hidden="true"
+        class="w-full h-full object-cover object-center scale-115 blur-[22px] opacity-[0.26] saturate-125"
+      />
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_62%_56%_at_50%_48%,rgba(120,24,12,0.16)_0%,rgba(5,5,6,0.84)_66%,#050506_100%)]"></div>
+      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-bgBase to-transparent"></div>
+    </div>
+
+    <!-- Trilho Vertical Esquerdo (Desktop - Exatamente como o modelo) -->
+    <aside aria-label="Atalhos laterais" class="hidden md:flex flex-col items-center gap-7 absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 z-30">
+      <a href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="vertical-rail text-[10px] font-semibold tracking-[0.26em] uppercase text-zinc-400 hover:text-wa transition-colors">
+        WhatsApp
+      </a>
+      <a href="#cardapio" class="vertical-rail text-[10px] font-semibold tracking-[0.26em] uppercase text-zinc-400 hover:text-white transition-colors">
+        Cardápio
+      </a>
+      <a href="#modalidades" class="vertical-rail text-[10px] font-semibold tracking-[0.26em] uppercase text-zinc-400 hover:text-white transition-colors">
+        Retirada
+      </a>
+      <a href="#inicio" class="vertical-rail text-[10px] font-semibold tracking-[0.26em] uppercase text-white transition-colors">
+        Início
+      </a>
+    </aside>
+
+    <!-- Trilho Vertical Direito (Desktop - Linha Vertical Fina + Ícones) -->
+    <aside aria-label="Redes e contato rápido" class="hidden md:flex flex-col items-center gap-5 absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-30">
+      <span class="w-[1px] h-24 bg-white/15"></span>
+      <a href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Wil Pizzas" class="text-white/80 hover:text-wa transition-colors">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.664-1.037-5.169-2.921-7.053A9.903 9.903 0 0 0 12.031 2zm5.822 14.289c-.246.693-1.428 1.326-1.984 1.409-.506.076-1.146.108-1.85-.115-.427-.136-.975-.318-1.677-.621-2.951-1.274-4.878-4.244-5.025-4.44-.147-.196-1.2-1.596-1.2-3.045 0-1.449.76-2.161 1.03-2.456.27-.295.589-.369.786-.369.196 0 .393.002.564.01.181.009.424-.069.663.506.246.59.835 2.038.909 2.186.074.147.123.319.025.516-.098.196-.147.319-.295.491-.147.172-.31.384-.442.516-.147.147-.301.307-.129.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.196.737-.86.934-1.155.196-.295.393-.246.663-.147.27.098 1.719.811 2.014.958.295.147.491.221.564.344.074.123.074.713-.172 1.406z"/>
+        </svg>
+      </a>
+      <a href="#localizacao" aria-label="Localização Cotia" class="text-white/80 hover:text-cheese transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+        </svg>
+      </a>
+      <a href="#avaliacoes" aria-label="Avaliações 4,8 estrelas" class="text-[11px] font-bold text-white/80 hover:text-cheese tabular-nums transition-colors">
+        4,8★
+      </a>
+      <span class="w-[1px] h-24 bg-white/15"></span>
+    </aside>
+
+    <!-- Espaçador superior para centralização vertical real -->
+    <div class="h-2"></div>
+
+    <!-- Palco Central Cinematográfico -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 flex flex-col items-center text-center my-auto">
+
+      <!-- Composição em 3 Camadas: P I _ _ A (Atrás) + Fatia Recortada (Meio) + _ _ Z Z _ (Frente) -->
+      <div class="relative w-full max-w-5xl min-h-[200px] sm:min-h-[280px] md:min-h-[340px] lg:min-h-[400px] flex items-center justify-center">
+
+        <!-- Camada 1 (ATRÁS DA FATIA): Letras P, I e A visíveis em branco sólido -->
+        <h1 aria-label="Wil Pizzas - Pizza Artesanal em Cotia" class="hero-giant-text uppercase text-white relative z-10 flex items-center justify-center leading-none">
+          <span>P</span><span>I</span><span class="opacity-0">Z</span><span class="opacity-0">Z</span><span>A</span>
+        </h1>
+
+        <!-- Camada 2 (MEIO): Fatia Única de Pizza Recortada sem Fundo na orientação da referência -->
+        <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+          <div
+            class="relative w-[235px] h-[235px] sm:w-[330px] sm:h-[330px] md:w-[420px] md:h-[420px] lg:w-[490px] lg:h-[490px] xl:w-[530px] xl:h-[530px] flex items-center justify-center -translate-y-1 sm:-translate-y-2"
+            style="transform: perspective(900px) rotateX(14deg) rotate(10deg);"
+          >
             <img
-              src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=88"
-              alt="Pizza artesanal assada na pedra na Wil Pizzas Cotia"
-              class="w-full h-full object-cover object-center"
-              onerror="this.onerror=null;this.src='https://placehold.co/1200x850/18181B/F59E0B?text=Wil+Pizzas';"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Giorgio%27s_Pizzeria_Slice_of_Pepperoni_Pizza_(transparent_background).png"
+              alt="Fatia de pizza artesanal Wil Pizzas Cotia"
+              class="relative z-10 w-full h-full object-contain contrast-115 saturate-120 drop-shadow-[0_34px_38px_rgba(0,0,0,0.95)]"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x480/050506/F59E0B?text=Fatia+Wil+Pizzas';"
             />
-            <!-- Degradê limpo para fundir com #0A0A0B no mobile -->
-            <div class="md:hidden absolute inset-0 bg-gradient-to-t from-bgBase via-bgBase/25 to-bgBase/20 pointer-events-none"></div>
-          </div>
-          <div class="hidden md:flex mt-2 items-center justify-between text-[11px] uppercase tracking-[0.18em] text-zinc-500 px-1">
-            <span>Assada na Pedra • Todos os dias</span>
-            <span class="tabular-nums text-zinc-400">18h30 às 23h30</span>
           </div>
         </div>
 
-        <!-- Conteúdo Editorial: Abaixo no Mobile (order-2, px-5) | Esquerda no Desktop (md:order-1) -->
-        <div class="order-2 md:order-1 md:col-span-6 px-5 md:px-0 -mt-6 md:mt-0 relative z-10 space-y-4 md:space-y-7">
-
-          <!-- Desktop Eyebrow -->
-          <div class="hidden md:inline-flex items-center gap-2.5">
-            <span class="w-6 h-[1px] bg-cheese"></span>
-            <span class="text-xs font-semibold tracking-[0.22em] uppercase text-cheese">
-              FORNO NA PEDRA • COTIA, SP
-            </span>
-          </div>
-
-          <!-- Mobile Badge Discreto de 1 Linha -->
-          <div class="md:hidden inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300">
-            <span class="text-cheese">★ 4,8</span>
-            <span class="text-zinc-600">•</span>
-            <span>233 avaliações em Cotia</span>
-          </div>
-
-          <!-- H1 Condensado Responsivo -->
-          <h1 class="font-display text-[clamp(2.5rem,11vw,3.2rem)] md:text-6xl lg:text-7xl xl:text-[82px] font-bold uppercase leading-[0.95] tracking-[-0.01em] text-white">
-            A FATIA PERFEITA
-            <span class="block text-cheese mt-0.5 md:mt-1">DE COTIA.</span>
-          </h1>
-
-          <!-- Subtítulo Enxuto -->
-          <p class="text-muted text-sm sm:text-base md:text-lg max-w-xl leading-relaxed">
-            Massa artesanal assada na pedra, recheios generosos e opções de <span class="text-white font-semibold tabular-nums">R$ 20 a R$ 120</span>.
-          </p>
-
-          <!-- Desktop Badge Horizontal -->
-          <div class="hidden md:inline-flex items-center gap-4 bg-card/80 hairline rounded-[10px] px-4 py-3">
-            <div class="flex items-center gap-1.5">
-              <span class="font-display text-2xl font-bold text-white tabular-nums leading-none">4,8</span>
-              <span class="text-cheese text-base leading-none">★</span>
-            </div>
-            <div class="w-[1px] h-5 bg-white/10"></div>
-            <div class="text-sm text-zinc-300">
-              <strong class="text-white font-semibold tabular-nums">233 avaliações reais</strong> no Google
-            </div>
-          </div>
-
-          <!-- CTAs: Mobile Full-Width + Link Limpo | Desktop Lado a Lado -->
-          <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3 md:gap-3.5 pt-2 md:pt-1">
-            <a
-              href="https://wa.me/5511988370607?text=Ol%C3%A1%2C%20Wil%20Pizzas!%20Gostaria%20de%20fazer%20um%20pedido."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full md:w-auto inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-waHover text-bgBase font-bold text-sm md:text-[15px] px-7 py-4 rounded-[12px] md:rounded-[10px] transition-colors"
-            >
-              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
-                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.664-1.037-5.169-2.921-7.053A9.903 9.903 0 0 0 12.031 2zm5.822 14.289c-.246.693-1.428 1.326-1.984 1.409-.506.076-1.146.108-1.85-.115-.427-.136-.975-.318-1.677-.621-2.951-1.274-4.878-4.244-5.025-4.44-.147-.196-1.2-1.596-1.2-3.045 0-1.449.76-2.161 1.03-2.456.27-.295.589-.369.786-.369.196 0 .393.002.564.01.181.009.424-.069.663.506.246.59.835 2.038.909 2.186.074.147.123.319.025.516-.098.196-.147.319-.295.491-.147.172-.31.384-.442.516-.147.147-.301.307-.129.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.196.737-.86.934-1.155.196-.295.393-.246.663-.147.27.098 1.719.811 2.014.958.295.147.491.221.564.344.074.123.074.713-.172 1.406z"/>
-              </svg>
-              <span>PEDIR NO WHATSAPP</span>
-              <span class="hidden md:inline">→</span>
-            </a>
-
-            <!-- Link secundário Mobile -->
-            <a
-              href="#cardapio"
-              class="md:hidden text-center text-sm font-semibold text-zinc-300 hover:text-cheese py-2.5 transition-colors"
-            >
-              Explorar cardápio ↓
-            </a>
-
-            <!-- Botão secundário Desktop -->
-            <a
-              href="#cardapio"
-              class="hidden md:inline-flex items-center justify-center bg-transparent hover:bg-card text-white font-semibold text-[15px] px-7 py-4 rounded-[10px] hairline hover:border-white/25 transition-colors"
-            >
-              VER CARDÁPIO
-            </a>
-          </div>
-        </div>
+        <!-- Camada 3 (NA FRENTE DA FATIA): Letras Z e Z sólidas em branco puro criando profundidade 3D real -->
+        <span aria-hidden="true" class="hero-giant-text uppercase text-white absolute inset-0 flex items-center justify-center z-30 pointer-events-none leading-none">
+          <span class="opacity-0">P</span><span class="opacity-0">I</span><span class="drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)]">Z</span><span class="drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)]">Z</span><span class="opacity-0">A</span>
+        </span>
 
       </div>
+
+      <!-- Subtítulo Espaçado Cinematográfico (logo abaixo da fatia, igual à referência) -->
+      <p class="relative z-30 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.26em] sm:tracking-[0.46em] text-white/90 mt-1 sm:-mt-2 md:-mt-3 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+        DESCUBRA O SABOR DA WIL PIZZAS
+      </p>
+
     </div>
+
+    <!-- Base: Indicador Minimalista de Scroll (Mouse + Seta, igual à referência) -->
+    <div class="relative z-20 flex justify-center pt-6">
+      <a href="#cardapio" aria-label="Rolar para o cardápio" class="inline-flex flex-col items-center gap-2 text-white/80 hover:text-cheese transition-colors group">
+        <span class="w-6 h-10 rounded-full border-[1.5px] border-white/75 group-hover:border-cheese flex justify-center pt-2 transition-colors">
+          <span class="scroll-mouse-dot w-1 h-2 rounded-full bg-white group-hover:bg-cheese"></span>
+        </span>
+        <span class="text-xs leading-none">↓</span>
+      </a>
+    </div>
+
   </section>
 
   <!-- ==================== 3. MODALIDADES DE ATENDIMENTO (2x2 COMPACTO MOBILE | 4 COLUNAS DESKTOP) ==================== -->
@@ -564,8 +589,12 @@
   </section>
 
   <!-- ==================== 5. VITRINE "AS MAIS PEDIDAS" (CARDÁPIO INTERATIVO) ==================== -->
-  <section id="cardapio" class="py-12 md:py-20 lg:py-24 bg-bgAlt hairline-t">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+  <section id="cardapio" class="relative overflow-hidden py-12 md:py-20 lg:py-24 bg-bgAlt hairline-t">
+
+    <!-- Fundo Animado estilo Papel de Parede do WhatsApp com Ingredientes Caindo em Cascata -->
+    <div id="menu-cascade-bg" class="cascade-layer" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
       <!-- Cabeçalho + Busca -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-5 md:mb-8 reveal">
@@ -1553,36 +1582,24 @@
     // ==================== NAVBAR, SCROLL & MOBILE MENU ====================
     const navbar = document.getElementById("navbar");
     window.addEventListener("scroll", () => {
-      if (window.innerWidth >= 768) {
-        if (window.scrollY > 24) {
-          navbar.classList.add("md:bg-bgBase/85", "md:backdrop-blur-xl", "md:hairline-b", "md:py-3");
-          navbar.classList.remove("md:bg-transparent", "md:py-4");
-        } else {
-          navbar.classList.remove("md:bg-bgBase/85", "md:backdrop-blur-xl", "md:hairline-b", "md:py-3");
-          navbar.classList.add("md:bg-transparent", "md:py-4");
-        }
+      if (window.scrollY > 30) {
+        navbar.classList.add("bg-bgBase/85", "backdrop-blur-xl", "hairline-b");
+        navbar.classList.remove("bg-transparent");
+      } else {
+        navbar.classList.remove("bg-bgBase/85", "backdrop-blur-xl", "hairline-b");
+        navbar.classList.add("bg-transparent");
       }
     }, { passive: true });
 
-    const navLinks = document.querySelectorAll(".nav-link");
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          navLinks.forEach(link => {
-            const active = link.dataset.nav === id;
-            link.className = active
-              ? "nav-link px-4 py-2 rounded-full text-[13px] font-semibold bg-cheese text-bgBase transition-colors"
-              : "nav-link px-4 py-2 rounded-full text-[13px] font-medium text-zinc-300 hover:text-white transition-colors";
-          });
-        }
+    const headerSearchBtn = document.getElementById("header-search-btn");
+    if (headerSearchBtn) {
+      headerSearchBtn.addEventListener("click", () => {
+        const cardapioEl = document.getElementById("cardapio");
+        const searchEl = document.getElementById("search-input");
+        if (cardapioEl) cardapioEl.scrollIntoView({ behavior: "smooth" });
+        if (searchEl) setTimeout(() => searchEl.focus(), 450);
       });
-    }, { rootMargin: "-35% 0px -55% 0px" });
-
-    ["inicio", "modalidades", "cardapio", "avaliacoes", "localizacao"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) sectionObserver.observe(el);
-    });
+    }
 
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1621,10 +1638,90 @@
       link.addEventListener("click", () => toggleMobileMenu(true));
     });
 
+    // ==================== CASCATA DE INGREDIENTES (ESTILO PAPEL DE PAREDE WHATSAPP) ====================
+    const ingredientDoodles = [
+      // 1. Fatia de Pizza
+      `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6L41 39C30 43 18 43 7 39L24 6Z"/><path d="M10 34C19 37 29 37 38 34"/><circle cx="24" cy="21" r="2.5"/><circle cx="19" cy="29" r="2.2"/><circle cx="29" cy="28" r="2.2"/></svg>`,
+      // 2. Rodela de Tomate
+      `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="12"/><path d="M24 12V36M12 24H36"/><circle cx="19" cy="19" r="1.2" fill="currentColor"/><circle cx="29" cy="19" r="1.2" fill="currentColor"/><circle cx="19" cy="29" r="1.2" fill="currentColor"/><circle cx="29" cy="29" r="1.2" fill="currentColor"/></svg>`,
+      // 3. Folha de Manjericão
+      `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 37C12 20 24 10 39 11C38 27 28 38 11 37Z"/><path d="M11 37L36 14"/><path d="M20 28L23 19M27 22L32 18M24 29L32 28"/></svg>`,
+      // 4. Cogumelo / Champignon
+      `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 26C10 16 16 10 24 10C32 10 38 16 38 26H10Z"/><path d="M19 26V35C19 37.5 21 39 24 39C27 39 29 37.5 29 35V26"/><path d="M16 26C16 22 19 20 24 20C29 20 32 22 32 26"/></svg>`,
+      // 5. Azeitona Fatiada
+      `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="5"/><path d="M17 17C19 15 22 14 25 14" stroke-linecap="round"/></svg>`,
+      // 6. Fatia de Queijo
+      `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21L32 11L40 21V35H8V21Z"/><path d="M8 21H40"/><circle cx="17" cy="28" r="2.2"/><circle cx="29" cy="26" r="1.8"/><circle cx="34" cy="31" r="1.5"/></svg>`,
+      // 7. Pimenta Calabresa
+      `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 13C35 16 36 24 30 31C24 38 15 39 11 36C16 34 21 29 24 23C26 19 27 15 32 13Z"/><path d="M32 13C33 10 35 8 38 8"/></svg>`,
+      // 8. Anel de Cebola
+      `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="4"/></svg>`,
+      // 9. Pimentão Fatiado
+      `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12C18 10 12 14 13 21C11 27 14 35 21 35C23 37 25 37 27 35C34 35 37 27 35 21C36 14 30 10 24 12Z"/><circle cx="24" cy="24" r="4"/></svg>`
+    ];
+
+    function initMenuCascade() {
+      const container = document.getElementById("menu-cascade-bg");
+      const section = document.getElementById("cardapio");
+      if (!container || !section) return;
+
+      container.innerHTML = "";
+      const isMobile = window.innerWidth < 768;
+      const totalItems = isMobile ? 22 : 42;
+      const fallHeight = Math.max(section.offsetHeight + 280, 1600);
+
+      for (let i = 0; i < totalItems; i++) {
+        const el = document.createElement("div");
+        el.className = "cascade-item";
+
+        const svg = ingredientDoodles[i % ingredientDoodles.length];
+        const colSlot = (i % (isMobile ? 5 : 10)) * (100 / (isMobile ? 5 : 10));
+        const jitter = (Math.sin(i * 19.7) * 0.5 + 0.5) * (isMobile ? 12 : 7);
+        const leftPct = Math.min(96, Math.max(2, colSlot + jitter));
+
+        const size = isMobile ? (30 + (i % 4) * 9) : (36 + (i % 5) * 11);
+        const duration = 22 + (i % 7) * 4.2;
+        const delay = -(Math.abs(Math.sin(i * 11.3)) * duration);
+        const opacity = i % 3 === 0 ? 0.095 : 0.065;
+        const isAmber = i % 4 === 0;
+        const rotStart = (i * 47) % 360;
+        const rotEnd = rotStart + (i % 2 === 0 ? 150 : -150);
+        const driftX = (i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 10);
+
+        el.style.left = `${leftPct}%`;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.color = isAmber ? "#F59E0B" : "#FFFFFF";
+        el.style.animationDuration = `${duration}s`;
+        el.style.animationDelay = `${delay}s`;
+        el.style.setProperty("--item-opacity", opacity);
+        el.style.setProperty("--rot-start", `${rotStart}deg`);
+        el.style.setProperty("--rot-end", `${rotEnd}deg`);
+        el.style.setProperty("--drift-x", `${driftX}px`);
+        el.style.setProperty("--fall-distance", `${fallHeight}px`);
+        el.innerHTML = svg;
+
+        container.appendChild(el);
+      }
+    }
+
+    // Atualiza altura da cascata se o cardápio mudar de tamanho (filtros/resize)
+    const menuCascadeObserver = new ResizeObserver(() => {
+      const section = document.getElementById("cardapio");
+      const container = document.getElementById("menu-cascade-bg");
+      if (!section || !container) return;
+      const fallHeight = Math.max(section.offsetHeight + 280, 1400);
+      container.querySelectorAll(".cascade-item").forEach(item => {
+        item.style.setProperty("--fall-distance", `${fallHeight}px`);
+      });
+    });
+
     // Inicialização
     renderMenu();
     renderCart();
     updateOpeningStatus();
+    initMenuCascade();
+    menuCascadeObserver.observe(document.getElementById("cardapio"));
     setInterval(updateOpeningStatus, 60000);
   </script>
 </body>
